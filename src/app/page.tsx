@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { CopyAddressButton } from "@/components/CopyAddressButton";
-import { HeroSlider } from "@/components/HeroSlider";
 import { MenuShowcase } from "@/components/MenuShowcase";
 import { RevealObserver } from "@/components/RevealObserver";
 import { ScrollBackdrop } from "@/components/ScrollBackdrop";
@@ -52,22 +51,22 @@ export default function Home() {
       <SiteHeader />
 
       <main className="relative z-10">
-        {/* Hero */}
-        <section className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 lg:pb-24 lg:pt-36">
-          <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-[#e6ddd0] bg-[#fffdf9]/85 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6b5d54] shadow-sm backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#c27838]" aria-hidden="true" />
+        {/* Hero - Tam Arka Plan Fotoğraflı Açılış */}
+        <section className="mx-auto flex min-h-[88vh] max-w-[1320px] flex-col justify-end px-5 pb-16 pt-32 sm:px-8 lg:px-10 lg:pb-20">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-[#1c1410]/45 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#f5e6d3] backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#e3a86b]" aria-hidden="true" />
               Sahabiye, Kayseri · Kitap &amp; Kahve
             </p>
 
-            <h1 className="mt-6 font-serif text-5xl font-medium leading-[1.04] tracking-[-0.02em] text-[#2b211b] sm:text-6xl lg:text-[72px]">
+            <h1 className="mt-6 font-serif text-5xl font-medium leading-[1.03] tracking-[-0.02em] text-[#fffdf9] drop-shadow-sm sm:text-6xl lg:text-[76px]">
               Kahve kokusu,
-              <span className="mt-1 block italic text-[#9e5c24]">
+              <span className="mt-1 block italic text-[#f3cfa4]">
                 açık bir sayfa.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-[#6b5d54] sm:text-lg">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-[#f5ebe0]/92 sm:text-lg">
               Şehrin gürültüsüne kısa bir ara verin. Ahşap masalarda taze
               demlenmiş bir fincan, raflarda sizi bekleyen yeni bir hikâye ve
               tahtamızda yazdığı gibi: muhabbet sonsuz.
@@ -76,7 +75,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#menu"
-                className="group inline-flex h-[52px] items-center gap-3.5 rounded-full bg-[#2b211b] pl-6 pr-2 text-sm font-semibold text-[#f8f3eb] shadow-sm transition hover:bg-[#3d3028] active:scale-[0.98]"
+                className="group inline-flex h-[52px] items-center gap-3.5 rounded-full bg-[#fffdf9] pl-6 pr-2 text-sm font-semibold text-[#2b211b] shadow-lg transition hover:bg-[#f5e6d3] active:scale-[0.98]"
               >
                 <span>Menüye Göz At</span>
                 <span
@@ -91,38 +90,36 @@ export default function Home() {
 
               <a
                 href="#hakkimizda"
-                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-[#dccfbc] bg-[#fffdf9]/80 px-6 text-sm font-semibold text-[#2b211b] backdrop-blur-md transition hover:border-[#2b211b] hover:bg-[#fffdf9] active:scale-[0.98]"
+                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-white/35 bg-[#1c1410]/40 px-6 text-sm font-semibold text-[#fffdf9] backdrop-blur-md transition hover:border-white hover:bg-[#1c1410]/60 active:scale-[0.98]"
               >
                 <span>Mekânı Keşfet</span>
-                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-[#9e5c24]" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-[#f3cfa4]" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 5v14M5 12l7 7 7-7" />
                 </svg>
               </a>
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 gap-4 rounded-3xl border border-[#e6ddd0] bg-[#fffdf9]/80 p-5 shadow-sm backdrop-blur-md">
+            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 rounded-3xl border border-white/20 bg-[#1c1410]/45 p-5 text-[#fffdf9] backdrop-blur-md">
               <div>
-                <dt className="text-xs font-medium text-[#6b5d54]">Kitap Arşivi</dt>
-                <dd className="mt-1 font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
+                <dt className="text-xs font-medium text-[#e6d7c5]">Kitap Arşivi</dt>
+                <dd className="mt-1 font-serif text-2xl font-semibold sm:text-3xl">
                   500+
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-[#6b5d54]">Özel Reçete</dt>
-                <dd className="mt-1 font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
+                <dt className="text-xs font-medium text-[#e6d7c5]">Özel Reçete</dt>
+                <dd className="mt-1 font-serif text-2xl font-semibold sm:text-3xl">
                   12+
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-[#6b5d54]">Her Gün</dt>
-                <dd className="mt-1 font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
+                <dt className="text-xs font-medium text-[#e6d7c5]">Her Gün</dt>
+                <dd className="mt-1 font-serif text-2xl font-semibold sm:text-3xl">
                   09–23
                 </dd>
               </div>
             </dl>
           </div>
-
-          <HeroSlider />
         </section>
 
         {/* Subtle Editorial Divider */}
