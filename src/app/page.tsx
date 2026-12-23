@@ -1,301 +1,198 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import { useEffect, useState } from "react";
 
-const menuItems = [
-  {
-    name: "Mostar Filtresi",
-    detail: "Mevsimlik özel karışım",
-    price: "180 ₺",
-    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    name: "Cold Brew",
-    detail: "18 saat soğuk demleme",
-    price: "210 ₺",
-    image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    name: "Lotus Serisi",
-    detail: "Lotus, vanilya ve espresso",
-    price: "240 ₺",
-    image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=85",
-  },
+const slides = [
+  "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=88",
+  "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=88",
+  "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1600&q=88",
+];
+
+const drinks = [
+  { name: "Mostar Filtre", note: "Bölgemizden özel karışım", price: "180 ₺", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=88" },
+  { name: "Cold Brew", note: "18 saat yavaş demleme", price: "210 ₺", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=88" },
+  { name: "Lotus Serisi", note: "Lotus, vanilya ve espresso", price: "240 ₺", image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=88" },
 ];
 
 const reviews = [
-  {
-    quote: "Kahvenin yanında kendini evinde hissettiren nadir yerlerden. Kitap köşesi harika.",
-    name: "Elif K.",
-    detail: "Google yorumları",
-  },
-  {
-    quote: "Sakin, sıcak ve çok özenli bir atmosfer. Arkadaşlarla saatlerce kalmak istedin.",
-    name: "Mert A.",
-    detail: "Google yorumları",
-  },
-  {
-    quote: "Mostar Filtresi ve Lotus Serisi favorilerimiz oldu. Tekrar gelmek kesin.",
-    name: "Deniz Y.",
-    detail: "Google yorumları",
-  },
+  { text: "Kahvenin yanında kendini evinde hissettiren nadir yerlerden. Kitap köşesi harika.", name: "Elif K." },
+  { text: "Sakin, sıcak ve çok özenli bir atmosfer. Saatlerce kalmak isteyeceğiniz bir mekân.", name: "Mert A." },
+  { text: "Mostar Filtresi ve Lotus Serisi favorilerimiz oldu. Tekrar gelmek kesin.", name: "Deniz Y." },
 ];
 
 export default function Home() {
-  const menuRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-  const heroSlides = [
-    "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1400&q=88",
-    "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1400&q=88",
-    "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1400&q=88",
-  ];
 
   useEffect(() => {
-    const items = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.14, rootMargin: "0px 0px -40px" },
-    );
-
-    items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
+    const timer = window.setInterval(() => setActiveSlide((v) => (v + 1) % slides.length), 6000);
+    return () => window.clearInterval(timer);
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => {
-      setActiveSlide((current) => (current + 1) % heroSlides.length);
-    }, 5500);
-    return () => window.clearInterval(timer);
-  }, [heroSlides.length]);
-
-  const moveMenu = (direction: number) => {
-    const track = menuRef.current;
-    if (!track) return;
-    track.scrollBy({ left: direction * Math.min(track.clientWidth * 0.82, 420), behavior: "smooth" });
-  };
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("show")),
+      { threshold: 0.12 },
+    );
+    document.querySelectorAll("[data-reveal]").forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <main>
-      <header className="header">
-        <a className="brand" href="#" aria-label="Mostar ana sayfa">
-          <span className="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 64 64">
-              <path d="M32 16v34" />
-              <path d="M32 20C25 14 17 13 8 14v31c9-1 17 0 24 6 7-6 15-7 24-6V14c-9-1-17 0-24 6Z" />
-              <path d="M14 22c5 0 9 1 13 4M14 29c5 0 9 1 13 4M37 26c4-3 8-4 13-4M37 33c4-3 8-4 13-4" />
-            </svg>
-          </span>
-          <span><strong>mostar</strong><small>kitap &amp; kahve</small></span>
-        </a>
-        <nav className="nav" aria-label="Ana navigasyon">
-          <a href="#hakkimizda">Hakkımızda</a>
-          <a href="#menu">Menü</a>
-          <a href="#iletisim">İletişim</a>
-        </nav>
-        <a className="header-cta" href="#menu">Masanı bul <span>↗</span></a>
+    <main className="overflow-hidden bg-[#fbfaf7] text-[#252833]">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-[#252833]/8 bg-[#fbfaf7]/92 backdrop-blur-xl">
+        <div className="mx-auto flex h-20 max-w-[1380px] items-center justify-between gap-3 px-5 lg:px-10">
+          <a href="#" className="flex items-center gap-3" aria-label="Mostar ana sayfa">
+            <Image
+              src="/mostar-logo.jpeg"
+              alt="Mostar Kitap ve Kahve"
+              width={176}
+              height={72}
+              priority
+              className="h-[52px] w-auto object-contain"
+            />
+          </a>
+          <nav className="hidden items-center gap-9 text-sm font-bold md:flex">
+            <a className="transition hover:text-[#ca8d2d]" href="#hakkimizda">Hikâyemiz</a>
+            <a className="transition hover:text-[#ca8d2d]" href="#menu">Menü</a>
+            <a className="transition hover:text-[#ca8d2d]" href="#yorumlar">Misafirler</a>
+          </nav>
+          <a href="#konum" className="group flex h-12 w-[150px] shrink-0 items-center justify-between whitespace-nowrap rounded-full bg-[#252833] pl-5 pr-1.5 text-[13px] font-bold leading-none text-white shadow-lg shadow-[#252833]/10 max-[420px]:w-[132px] max-[420px]:pl-4 sm:w-[158px]">
+            <span>Bizi bulun</span>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#edb84e] text-base text-[#252833] transition-transform group-hover:translate-x-0.5">↗</span>
+          </a>
+        </div>
       </header>
 
-      <section className="hero">
-        <div className="hero-copy" data-reveal>
-          <p className="kicker"><span /> Kitap · Kahve · Sohbet</p>
-          <h1>Günün ritmi,<br /><em>bir kitapta kalsın.</em></h1>
-          <p className="hero-lead">
-            Sakin bir köşede iyi bir kahve, yeni açılmış bir kitap ve
-            kendine ayırdığın vakit.
+      <section className="mx-auto grid min-h-[760px] max-w-[1380px] items-center gap-10 px-5 pb-16 pt-32 lg:grid-cols-[44%_56%] lg:px-10 lg:pt-28">
+        <div data-reveal className="reveal relative z-10 max-w-xl">
+          <p className="mb-6 flex items-center gap-3 text-[10px] font-black uppercase tracking-[3px] text-[#7d867f]">
+            <span className="h-px w-9 bg-[#ca8d2d]" /> Kitap · Kahve · Sohbet
           </p>
-          <div className="hero-actions">
-            <a className="button button-dark" href="#menu">Menüyü keşfet <span>→</span></a>
-            <a className="button button-link" href="#hakkimizda">Bizi tanı <span>↓</span></a>
+          <h1 className="text-[54px] font-black leading-[0.91] tracking-[-4.5px] sm:text-[72px] lg:text-[88px]">
+            Günün ritmi,<br />
+            <span className="font-serif font-normal italic tracking-[-5px] text-[#ca8d2d]">bir sayfada kalsın.</span>
+          </h1>
+          <p className="mt-7 max-w-md text-base leading-7 text-[#68736e]">
+            Sakin bir köşede iyi bir kahve, yeni açılmış bir kitap ve kendine ayırdığın vakit.
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-5">
+            <a href="#menu" className="group flex h-14 items-center gap-5 rounded-full bg-[#252833] pl-7 pr-2 text-sm font-bold text-white">
+              Menüyü keşfet
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-[#edb84e] text-[#252833] transition-transform group-hover:rotate-[-45deg]">→</span>
+            </a>
+            <a href="#hakkimizda" className="border-b border-[#252833] pb-2 text-sm font-bold">Hikâyemiz <span className="ml-2 text-[#ca8d2d]">↓</span></a>
           </div>
         </div>
-        <div className="hero-media" data-reveal>
-          <div className="hero-photo">
-            {heroSlides.map((slide, index) => (
-              <div
-                className={`hero-slide ${index === activeSlide ? "active" : ""}`}
-                key={slide}
-                aria-hidden={index !== activeSlide}
-              >
-                <Image
-                  src={slide}
-                  alt={index === 0 ? "Mostar’da sıcak ve huzurlu bir masa" : "Mostar kafe atmosferi"}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 55vw"
-                  priority={index === 0}
-                />
+
+        <div data-reveal className="reveal relative h-[520px] lg:h-[610px]">
+          <div className="absolute -right-20 top-12 h-[82%] w-[76%] rounded-bl-[140px] bg-[#d9ad63]" />
+          <div className="absolute bottom-0 right-0 h-[92%] w-[86%] overflow-hidden rounded-t-[170px] rounded-b-[24px] shadow-[0_30px_70px_rgba(29,43,39,.16)]">
+            {slides.map((slide, index) => (
+              <div key={slide} className={`absolute inset-0 transition-all duration-[1200ms] ${index === activeSlide ? "scale-100 opacity-100" : "scale-105 opacity-0"}`}>
+                <Image src={slide} alt="Mostar kafe atmosferi" fill priority={index === 0} sizes="(max-width:1024px) 90vw, 52vw" className="object-cover" />
               </div>
             ))}
-            <div className="slide-controls" aria-label="Kafe görselleri">
-              {heroSlides.map((slide, index) => (
-                <button
-                  type="button"
-                  className={index === activeSlide ? "active" : ""}
-                  aria-label={`${index + 1}. görsel`}
-                  aria-current={index === activeSlide}
-                  onClick={() => setActiveSlide(index)}
-                  key={slide}
-                />
+            <div className="absolute bottom-5 right-5 z-10 flex gap-2">
+              {slides.map((_, index) => (
+                <button key={index} onClick={() => setActiveSlide(index)} aria-label={`${index + 1}. görsel`} className={`h-2 rounded-full transition-all ${index === activeSlide ? "w-8 bg-[#edb84e]" : "w-2 bg-white/70"}`} />
               ))}
             </div>
           </div>
-          <div className="opening-card">
-            <span className="status-dot" />
-            <div><small>Şu an</small><strong>Açık</strong></div>
-            <p>09:00 — 23:00</p>
+          <div className="absolute bottom-8 left-0 z-20 grid grid-cols-[8px_65px_1fr] items-center gap-2 rounded-2xl border border-black/10 bg-[#fdfbf6] px-5 py-4 shadow-xl">
+            <span className="h-2 w-2 rounded-full bg-[#69a36a]" />
+            <div><small className="block text-[9px] text-[#7d867f]">Şu an</small><strong>Açık</strong></div>
+            <p className="text-[10px] text-[#7d867f]">09:00—23:00</p>
           </div>
         </div>
       </section>
 
-      <div className="marquee" aria-label="Hizmetler">
-        <span>Özel karışımlar</span><i>✦</i>
-        <span>Kitap sohbetleri</span><i>✦</i>
-        <span>Huzurlu atmosfer</span><i>✦</i>
-        <span>Taze tatlar</span>
+      <div className="flex h-16 items-center justify-around bg-[#252833] px-5 text-[9px] font-black uppercase tracking-[2.2px] text-white sm:text-[11px]">
+        <span>Özel karışımlar</span><b className="text-[#edb84e]">✦</b><span>Kitap sohbetleri</span><b className="hidden text-[#edb84e] sm:block">✦</b><span className="hidden sm:block">Huzurlu atmosfer</span>
       </div>
 
-      <section className="story" id="hakkimizda">
-        <div className="story-photo" data-reveal>
-          <Image
-            src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=90"
-            alt="Ahşap masada seçilmiş kitaplar"
-            fill
-            sizes="(max-width: 900px) 100vw, 48vw"
-          />
-          <div className="photo-label"><strong>500+</strong><span>kitap seni bekliyor</span></div>
+      <section id="hakkimizda" className="mx-auto grid max-w-[1380px] items-center gap-10 px-5 py-24 lg:grid-cols-2 lg:px-10 lg:py-32">
+        <div data-reveal className="reveal relative h-[420px] overflow-hidden rounded-t-[180px] rounded-b-[18px] lg:h-[530px]">
+          <Image src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=90" alt="Seçilmiş kitaplar" fill sizes="(max-width:1024px) 100vw, 48vw" className="object-cover" />
+          <div className="absolute bottom-5 right-5 grid h-32 w-32 rotate-3 place-items-center rounded-full bg-[#edb84e] text-center shadow-xl">
+            <div><strong className="block text-3xl">500+</strong><small className="block text-[9px] font-black uppercase">Kitap seni bekliyor</small></div>
+          </div>
         </div>
-        <div className="story-copy" data-reveal>
-          <p className="kicker"><span /> Hikâyemiz</p>
-          <h2>Bir durak,<br />binlerce sayfa.</h2>
-          <p>
-            Mostar, şehrin temposundan uzaklaşmak isteyenler için tasarlandı.
-            Kahveni yudumlarken yeni bir dünyaya kapak açabileceğin,
-            yaşanmışlıkların masadan masaya aktığı bir yer.
-          </p>
-          <div className="story-details">
-            <div><strong>12</strong><span>özel kahve</span></div>
-            <div><strong>500+</strong><span>kitap</span></div>
-            <div><strong>7/7</strong><span>açık</span></div>
+        <div data-reveal className="reveal lg:px-12">
+          <p className="mb-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[3px] text-[#7d867f]"><span className="h-px w-9 bg-[#ca8d2d]" /> Hikâyemiz</p>
+          <h2 className="text-5xl font-black leading-[.92] tracking-[-3.5px] sm:text-7xl">Bir durak,<br />binlerce sayfa.</h2>
+          <p className="mt-7 max-w-xl text-[15px] leading-8 text-[#68736e]">Şehrin temposundan uzaklaşmak isteyenler için tasarlandı. Kahveni yudumlarken yeni bir dünyaya kapak açabileceğin, hikâyelerin masadan masaya aktığı bir yer.</p>
+          <div className="mt-8 grid grid-cols-3 border-t border-[#dcd7cb] pt-6">
+            {[["12","özel kahve"],["500+","kitap"],["7/7","açık"]].map(([value,label]) => (
+              <div key={label} className="border-r border-[#dcd7cb] last:border-0 [&:not(:first-child)]:pl-5">
+                <strong className="block text-3xl text-[#ca8d2d]">{value}</strong><span className="text-[10px] text-[#7d867f]">{label}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="menu-section" id="menu">
-        <div className="section-top" data-reveal>
-          <div>
-            <p className="kicker"><span /> Mostar’dan</p>
-            <h2>Günün favorileri</h2>
+      <section id="menu" className="bg-[#f0ede5] px-5 py-24 lg:px-10 lg:py-28">
+        <div className="mx-auto max-w-[1380px]">
+          <div data-reveal className="reveal mb-10 flex items-end justify-between">
+            <div><p className="mb-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[3px] text-[#7d867f]"><span className="h-px w-9 bg-[#ca8d2d]" /> Mostar’dan</p><h2 className="text-5xl font-black tracking-[-3.5px] sm:text-7xl">Günün favorileri</h2></div>
           </div>
-          <div className="carousel-actions">
-            <button type="button" aria-label="Önceki ürün" onClick={() => moveMenu(-1)}>←</button>
-            <button type="button" aria-label="Sonraki ürün" onClick={() => moveMenu(1)}>→</button>
+          <div className="grid gap-5 md:grid-cols-3">
+            {drinks.map((drink, index) => (
+              <article data-reveal key={drink.name} className="reveal group overflow-hidden rounded-[20px] border border-black/10 bg-[#fdfbf6]">
+                <div className="relative h-[280px] overflow-hidden">
+                  <Image src={drink.image} alt={drink.name} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <span className="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full bg-[#fdfbf6] text-[10px] font-black">0{index + 1}</span>
+                </div>
+                <div className="flex min-h-28 items-start justify-between gap-4 p-6">
+                  <div><h3 className="text-lg font-black">{drink.name}</h3><p className="mt-2 text-xs text-[#7d867f]">{drink.note}</p></div>
+                  <strong className="text-sm text-[#ca8d2d]">{drink.price}</strong>
+                </div>
+              </article>
+            ))}
           </div>
-        </div>
-        <div className="menu-grid" ref={menuRef}>
-          {menuItems.map((item, index) => (
-            <article className="menu-card" data-reveal key={item.name} style={{ "--delay": `${index * 120}ms` } as CSSProperties}>
-              <div className="menu-image">
-                <span>0{index + 1}</span>
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  fill
-                  sizes="(max-width: 900px) 100vw, 33vw"
-                />
-              </div>
-              <div className="menu-info">
-                <div><h3>{item.name}</h3><p>{item.detail}</p></div>
-                <strong>{item.price}</strong>
-              </div>
-            </article>
-          ))}
         </div>
       </section>
 
-      <section className="reviews" data-reveal>
-        <div className="reviews-heading">
-          <div>
-            <p className="kicker"><span /> Misafir notları</p>
-            <h2>Sıcak kalplerden<br />iyi sözler.</h2>
-          </div>
-          <a
-            className="google-rating"
-            href="https://www.google.com/maps/search/?api=1&query=Mostar+Kitap+Kahve,+Sahabiye,+Açık+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Google Haritalar’da Mostar Kitap ve Kahve ara"
-          >
-            <span className="google-g">G</span>
-            <div><strong>Google</strong><small><b>★★★★★</b> Yorumları gör</small></div>
+      <section id="yorumlar" className="mx-auto max-w-[1380px] px-5 py-24 lg:px-10 lg:py-28">
+        <div data-reveal className="reveal mb-10 flex items-end justify-between">
+          <div><p className="mb-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[3px] text-[#7d867f]"><span className="h-px w-9 bg-[#ca8d2d]" /> Misafir notları</p><h2 className="text-5xl font-black leading-[.92] tracking-[-3.5px] sm:text-7xl">Sıcak kalplerden<br />iyi sözler.</h2></div>
+          <a href="https://www.google.com/maps/search/?api=1&query=Mostar+Kitap+Kahve,+Sahabiye,+Açık+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri" target="_blank" rel="noopener noreferrer" className="hidden h-[72px] items-center gap-3 rounded-2xl border border-black/10 bg-white px-4 shadow-lg sm:flex">
+            <span className="grid h-11 w-11 place-items-center rounded-full border border-black/10 text-xl font-serif font-black text-[#4285f4]">G</span>
+            <span><strong className="block text-xs">Google</strong><small className="mt-1 block text-[9px] text-[#7d867f]"><b className="tracking-widest text-[#ca8d2d]">★★★★★</b> Yorumları gör</small></span>
           </a>
         </div>
-        <div className="review-bubbles">
+        <div className="grid gap-5 md:grid-cols-3">
           {reviews.map((review, index) => (
-            <article className={`review-bubble bubble-${index + 1}`} key={review.name}>
-              <div className="review-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
-              <blockquote>“{review.quote}”</blockquote>
-              <div className="review-person">
-                <span>{review.name.charAt(0)}</span>
-                <div><strong>{review.name}</strong><small>{review.detail}</small></div>
-              </div>
+            <article data-reveal key={review.name} className={`reveal rounded-[26px] border border-black/10 p-7 ${index === 1 ? "bg-[#eee3cc] md:mt-10" : "bg-[#fdfbf6]"}`}>
+              <div className="text-xs tracking-[2px] text-[#ca8d2d]">★★★★★</div>
+              <blockquote className="mt-5 min-h-32 font-serif text-[19px] leading-7">“{review.text}”</blockquote>
+              <div className="mt-5 flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#252833] text-xs font-black text-white">{review.name.charAt(0)}</span><div><strong className="block text-xs">{review.name}</strong><small className="text-[9px] text-[#7d867f]">Google yorumları</small></div></div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="location" id="iletisim" aria-label="Mostar Kitap Kahve konumu" data-reveal>
-        <div className="location-copy">
-          <p className="kicker"><span /> Konum</p>
-          <h3>Bizi bulmak<br />çok kolay.</h3>
-          <address>
-            Sahabiye, Açık Sk. No:8/C<br />
-            38010 Kocasinan / Kayseri
-          </address>
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=Mostar+Kitap+Kahve,+Sahabiye,+Açık+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Google Haritalar’da aç <span>↗</span>
-          </a>
+      <section id="konum" className="mx-auto mb-20 grid max-w-[1380px] overflow-hidden rounded-[24px] border border-black/10 bg-[#fdfbf6] px-5 lg:grid-cols-[36%_64%] lg:px-0">
+        <div data-reveal className="reveal flex flex-col justify-center py-12 lg:px-12">
+          <p className="mb-5 flex items-center gap-3 text-[10px] font-black uppercase tracking-[3px] text-[#7d867f]"><span className="h-px w-9 bg-[#ca8d2d]" /> Konum</p>
+          <h2 className="text-5xl font-black leading-[.92] tracking-[-3.5px]">Bizi bulmak<br />çok kolay.</h2>
+          <address className="mt-7 text-sm not-italic leading-7 text-[#68736e]"><strong className="block text-[#252833]">Mostar Kitap Kahve</strong>Sahabiye, Açık Sk. No:8/C<br />38010 Kocasinan / Kayseri</address>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=Mostar+Kitap+Kahve,+Sahabiye,+Açık+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri" target="_blank" rel="noopener noreferrer" className="mt-7 flex w-fit items-center gap-3 border-b border-[#252833] pb-2 text-xs font-black">Yol tarifi al <span className="text-[#ca8d2d]">↗</span></a>
         </div>
-        <div className="map-frame">
-          <iframe
-            title="Mostar Kitap Kahve Google Haritalar konumu"
-            src="https://www.google.com/maps?q=Mostar+Kitap+Kahve,+Sahabiye,+Açık+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri&output=embed"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+        <div className="h-[360px] lg:h-[460px]">
+          <iframe title="Mostar Kitap Kahve konumu" src="https://www.google.com/maps?q=Mostar+Kitap+Kahve,+Sahabiye,+Açık+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri&output=embed" className="h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
         </div>
       </section>
 
-      <footer>
-        <a className="footer-brand" href="#"><strong>mostar</strong><span>kitap &amp; kahve</span></a>
-        <p>Her gün 09:00 — 23:00</p>
-        <div className="social">
-          <a
-            className="instagram-link"
-            href="https://www.instagram.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
-        </div>
+      <footer className="mx-auto flex max-w-[1380px] items-center justify-between border-t border-black/10 px-5 py-8 lg:px-10">
+        <a href="#" aria-label="Mostar ana sayfa">
+          <Image src="/mostar-logo.jpeg" alt="Mostar Kitap ve Kahve" width={150} height={62} className="h-[52px] w-auto object-contain" />
+        </a>
+        <p className="hidden text-xs text-[#68736e] sm:block">Her gün 09:00 — 23:00</p>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="grid h-11 w-11 place-items-center rounded-full border border-black/10 transition hover:bg-[#252833] hover:text-white">
+          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
       </footer>
     </main>
   );
