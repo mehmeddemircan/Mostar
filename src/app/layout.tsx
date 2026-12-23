@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8f3eb",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -78,7 +78,7 @@ export default function RootLayout({
       lang="tr"
       className={`${dmSans.variable} ${cormorant.variable}`}
     >
-      <body className="min-h-screen bg-[#f8f3eb] font-sans text-[#2b211b] antialiased">
+      <body className="min-h-screen bg-white font-sans text-[#2b211b] antialiased">
         {children}
       </body>
     </html>

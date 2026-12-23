@@ -55,7 +55,7 @@ export function SiteHeader() {
         : "09:00’da açılır";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e6ddd0]/85 bg-[#f8f3eb]/82 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e6ddd0]/85 bg-white/92 backdrop-blur-xl">
       <div className="mx-auto flex h-[88px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:h-24 sm:px-8 lg:px-10">
         <a
           href="#"
