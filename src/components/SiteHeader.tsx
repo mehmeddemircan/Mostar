@@ -55,7 +55,7 @@ export function SiteHeader() {
         : "09:00’da açılır";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e5ded0]/90 bg-[#faf7f2]/92 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e6ddd0]/85 bg-[#f8f3eb]/82 backdrop-blur-xl">
       <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
         <a
           href="#"
@@ -75,13 +75,13 @@ export function SiteHeader() {
 
         <nav
           aria-label="Ana menü"
-          className="hidden items-center gap-7 text-[14px] font-semibold text-[#1f242d] lg:flex"
+          className="hidden items-center gap-7 text-[14px] font-medium text-[#2b211b] lg:flex"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="relative py-1 transition-colors hover:text-[#c47e12] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:rounded-full after:bg-[#e39b26] after:transition-all hover:after:w-full"
+              className="relative py-1 transition-colors hover:text-[#9e5c24] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:rounded-full after:bg-[#c27838] after:transition-all hover:after:w-full"
             >
               {link.label}
             </a>
@@ -89,10 +89,10 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2.5 sm:gap-3">
-          <div className="hidden items-center gap-2 rounded-full border border-[#e5ded0] bg-white/85 px-3.5 py-2 text-xs font-semibold text-[#5b636b] xl:flex">
+          <div className="hidden items-center gap-2 rounded-full border border-[#e6ddd0] bg-[#fffdf9]/80 px-3.5 py-2 text-xs font-medium text-[#6b5d54] xl:flex">
             <span
               className={`h-2 w-2 rounded-full ${
-                isOpenNow === false ? "bg-[#c47e12]" : "bg-[#3a7d4c]"
+                isOpenNow === false ? "bg-[#c27838]" : "bg-[#4b6b57]"
               }`}
               aria-hidden="true"
             />
@@ -101,14 +101,16 @@ export function SiteHeader() {
 
           <a
             href="#konum"
-            className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#1f242d] pl-4 pr-1.5 text-[13px] font-bold text-white shadow-sm transition hover:bg-[#2b323d] active:scale-[0.98] sm:gap-3 sm:pl-5"
+            className="group inline-flex h-11 items-center gap-2.5 rounded-full bg-[#2b211b] pl-4 pr-1.5 text-[13px] font-semibold text-[#f8f3eb] shadow-sm transition hover:bg-[#3d3028] active:scale-[0.98] sm:gap-3 sm:pl-5"
           >
             <span className="whitespace-nowrap">Bizi Bulun</span>
             <span
-              className="grid h-8 w-8 place-items-center rounded-full bg-[#e39b26] text-sm font-bold text-[#1f242d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="grid h-8 w-8 place-items-center rounded-full bg-[#c27838] text-[#fffdf9] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             >
-              ↗
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
             </span>
           </a>
 

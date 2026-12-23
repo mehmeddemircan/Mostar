@@ -1,127 +1,140 @@
 import Image from "next/image";
 import { CopyAddressButton } from "@/components/CopyAddressButton";
-import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { HeroSlider } from "@/components/HeroSlider";
 import { MenuShowcase } from "@/components/MenuShowcase";
 import { RevealObserver } from "@/components/RevealObserver";
+import { ScrollBackdrop } from "@/components/ScrollBackdrop";
 import { SiteHeader } from "@/components/SiteHeader";
 import { GUEST_REVIEWS, SITE_INFO } from "@/data/mostar";
 
 const ATMOSPHERE_PILLARS = [
   {
-    title: "Seçkin Kitap Arşivi",
+    title: "Raflarda 500+ Kitap",
     description:
-      "Edebiyattan felsefeye, tarihten modern romanlara uzanan 500’ü aşkın özenle seçilmiş eser raflarımızda sizi bekler.",
+      "Edebiyat, tarih, felsefe ve güncel romanlardan oluşan kitaplığımızdan dilediğinizi seçip kahvenize eşlik ettirebilirsiniz.",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+    ),
   },
   {
-    title: "Odaklı Çalışma & Okuma",
+    title: "Rahat Çalışma Masaları",
     description:
-      "Doğal gün ışığı alan masalar, yüksek hızlı Wi-Fi ve her köşede priz imkânıyla verimli saatler geçirin.",
+      "Doğal gün ışığı alan geniş ahşap masalar, kesintisiz Wi-Fi ve her köşede priz imkânıyla odağınızı koruyun.",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="12" rx="2" />
+        <path d="M2 20h20" />
+      </svg>
+    ),
   },
   {
-    title: "Özenli Kavrum & Demleme",
+    title: "Taze Kavrum & Demleme",
     description:
-      "Her gün taze çekilen nitelikli çekirdekler, V60 ve 18 saatlik Cold Brew reçeteleriyle fincanınıza ulaşır.",
+      "Günlük çekilen nitelikli çekirdeklerden filtre kahve, V60, 18 saatlik Cold Brew ve sıcak sohbetler.",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+        <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+        <path d="M6 2v3M10 2v3M14 2v3" />
+      </svg>
+    ),
   },
 ];
 
 export default function Home() {
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#faf7f2] text-[#1f242d]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#f8f3eb] text-[#2b211b]">
+      <ScrollBackdrop />
       <RevealObserver />
       <SiteHeader />
 
-      <main>
+      <main className="relative z-10">
         {/* Hero */}
-        <section className="relative overflow-hidden">
-          <HeroBackdrop />
-          <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 lg:pb-24 lg:pt-36">
-            <div className="max-w-xl">
-              <p className="inline-flex items-center gap-3 rounded-full border border-[#e5ded0]/90 bg-[#fdfbf7]/85 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#5b636b] shadow-sm backdrop-blur-md">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e39b26]" aria-hidden="true" />
-                Kitap · Nitelikli Kahve · Sohbet
-              </p>
+        <section className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 lg:pb-24 lg:pt-36">
+          <div className="max-w-xl">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-[#e6ddd0] bg-[#fffdf9]/85 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6b5d54] shadow-sm backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#c27838]" aria-hidden="true" />
+              Sahabiye, Kayseri · Kitap &amp; Kahve
+            </p>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] text-[#1f242d] sm:text-6xl lg:text-[68px]">
-              Günün ritmi,
-              <span className="mt-1 block font-serif font-normal italic tracking-[-0.02em] text-[#c47e12]">
-                bir sayfada kalsın.
+            <h1 className="mt-6 font-serif text-5xl font-medium leading-[1.04] tracking-[-0.02em] text-[#2b211b] sm:text-6xl lg:text-[72px]">
+              Kahve kokusu,
+              <span className="mt-1 block italic text-[#9e5c24]">
+                açık bir sayfa.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-[#5b636b] sm:text-lg">
-              Şehrin kalabalığından bir adım içeride; taze demlenmiş kahve kokusu,
-              özenle seçilmiş kitaplar ve acele etmeyen sohbetler için tasarlanmış
-              sıcak bir buluşma noktası.
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-[#6b5d54] sm:text-lg">
+              Şehrin gürültüsüne kısa bir ara verin. Ahşap masalarda taze
+              demlenmiş bir fincan, raflarda sizi bekleyen yeni bir hikâye ve
+              tahtamızda yazdığı gibi: muhabbet sonsuz.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#menu"
-                className="group inline-flex h-[52px] items-center gap-4 rounded-full bg-[#1f242d] pl-6 pr-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#2b323d] active:scale-[0.98]"
+                className="group inline-flex h-[52px] items-center gap-3.5 rounded-full bg-[#2b211b] pl-6 pr-2 text-sm font-semibold text-[#f8f3eb] shadow-sm transition hover:bg-[#3d3028] active:scale-[0.98]"
               >
-                <span>Menüyü Keşfet</span>
+                <span>Menüye Göz At</span>
                 <span
-                  className="grid h-9 w-9 place-items-center rounded-full bg-[#e39b26] text-base text-[#1f242d] transition-transform group-hover:translate-x-0.5"
+                  className="grid h-9 w-9 place-items-center rounded-full bg-[#c27838] text-[#fffdf9] transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 >
-                  →
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M13 5l7 7-7 7" />
+                  </svg>
                 </span>
               </a>
 
               <a
                 href="#hakkimizda"
-                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-[#d9d0c0] bg-white/80 px-6 text-sm font-bold text-[#1f242d] transition hover:border-[#1f242d] hover:bg-white active:scale-[0.98]"
+                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-[#dccfbc] bg-[#fffdf9]/80 px-6 text-sm font-semibold text-[#2b211b] backdrop-blur-md transition hover:border-[#2b211b] hover:bg-[#fffdf9] active:scale-[0.98]"
               >
-                <span>Hikâyemiz</span>
-                <span className="text-[#c47e12]" aria-hidden="true">
-                  ↓
-                </span>
+                <span>Mekânı Keşfet</span>
+                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-[#9e5c24]" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
               </a>
             </div>
 
-              <dl className="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-[#e5ded0]/80 bg-[#fdfbf7]/75 p-4 backdrop-blur-md sm:p-5">
-                <div>
-                  <dt className="text-xs font-medium text-[#5b636b]">Kitap Arşivi</dt>
-                  <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
-                    500+
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-[#5b636b]">Özel Reçete</dt>
-                  <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
-                    12+
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-medium text-[#5b636b]">Konum</dt>
-                  <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
-                    Sahabiye
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <HeroSlider />
+            <dl className="mt-10 grid grid-cols-3 gap-4 rounded-3xl border border-[#e6ddd0] bg-[#fffdf9]/80 p-5 shadow-sm backdrop-blur-md">
+              <div>
+                <dt className="text-xs font-medium text-[#6b5d54]">Kitap Arşivi</dt>
+                <dd className="mt-1 font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
+                  500+
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-[#6b5d54]">Özel Reçete</dt>
+                <dd className="mt-1 font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
+                  12+
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium text-[#6b5d54]">Her Gün</dt>
+                <dd className="mt-1 font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
+                  09–23
+                </dd>
+              </div>
+            </dl>
           </div>
+
+          <HeroSlider />
         </section>
 
-        {/* Architectural Divider Strip */}
-        <div className="border-y border-[#2d333f] bg-[#1f242d] py-4 text-white">
-          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 text-[11px] font-bold uppercase tracking-[0.2em] sm:justify-between sm:px-8 lg:px-10">
-            <span>Nitelikli Kahve Çekirdekleri</span>
-            <span className="text-[#e39b26]" aria-hidden="true">
-              ✦
-            </span>
-            <span>Sessiz Okuma &amp; Çalışma Alanı</span>
-            <span className="hidden text-[#e39b26] sm:inline" aria-hidden="true">
-              ✦
-            </span>
+        {/* Subtle Editorial Divider */}
+        <div className="border-y border-[#e6ddd0]/90 bg-[#2b211b]/90 py-4 text-[#f8f3eb] backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 text-[11px] font-medium uppercase tracking-[0.2em] sm:justify-between sm:px-8 lg:px-10">
+            <span>Taze Çekilmiş Kahve</span>
+            <span className="h-1 w-1 rounded-full bg-[#c27838]" aria-hidden="true" />
+            <span>Okuma &amp; Çalışma Köşeleri</span>
+            <span className="hidden h-1 w-1 rounded-full bg-[#c27838] sm:inline-block" aria-hidden="true" />
             <span className="hidden sm:inline">Her Gün 09:00 – 23:00</span>
-            <span className="hidden text-[#e39b26] lg:inline" aria-hidden="true">
-              ✦
-            </span>
-            <span className="hidden lg:inline">Kayseri · Sahabiye</span>
+            <span className="hidden h-1 w-1 rounded-full bg-[#c27838] lg:inline-block" aria-hidden="true" />
+            <span className="hidden lg:inline">Sahabiye · Kayseri</span>
           </div>
         </div>
 
@@ -131,74 +144,77 @@ export default function Home() {
           className="scroll-mt-24 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-28"
         >
           <div data-reveal className="relative">
-            <div className="relative aspect-[4/4.3] overflow-hidden rounded-t-[200px] rounded-b-[24px] border border-[#e5ded0] bg-[#ece5d8] shadow-[0_24px_60px_-24px_rgba(31,36,45,0.22)]">
+            <div className="relative aspect-[4/4.3] overflow-hidden rounded-t-[200px] rounded-b-[28px] border border-[#e6ddd0] bg-[#efe7da] shadow-[0_24px_60px_-24px_rgba(43,33,27,0.22)]">
               <Image
-                src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1200&q=90"
-                alt="Mostar kitap rafından seçilmiş kitaplar"
+                src="/mostar-kitaplik.jpg"
+                alt="Mostar Kitap ve Kahve okuma masaları ve kitaplığı"
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
                 className="object-cover"
               />
             </div>
 
-            <div className="absolute -bottom-5 right-4 grid h-32 w-32 place-items-center rounded-full border-4 border-[#faf7f2] bg-[#e39b26] text-center text-[#1f242d] shadow-xl sm:right-8 sm:h-36 sm:w-36">
+            <div className="absolute -bottom-5 right-4 grid h-32 w-32 place-items-center rounded-full border-4 border-[#f8f3eb] bg-[#c27838] text-center text-[#fffdf9] shadow-xl sm:right-8 sm:h-36 sm:w-36">
               <div>
-                <strong className="block text-3xl font-extrabold leading-none">
+                <strong className="block font-serif text-3xl font-semibold leading-none">
                   500+
                 </strong>
-                <span className="mt-1.5 block max-w-[92px] text-[10px] font-extrabold uppercase leading-tight tracking-wider">
-                  Kitap seni bekliyor
+                <span className="mt-1.5 block max-w-[92px] text-[10px] font-semibold uppercase leading-tight tracking-wider text-[#fffdf9]/95">
+                  Seçkin kitap rafta
                 </span>
               </div>
             </div>
           </div>
 
-          <div data-reveal className="lg:pl-6">
-            <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#c47e12]">
-              <span className="h-px w-8 bg-[#e39b26]" aria-hidden="true" />
+          <div
+            data-reveal
+            className="rounded-3xl border border-[#e6ddd0]/85 bg-[#fffdf9]/80 p-8 shadow-sm backdrop-blur-md sm:p-10"
+          >
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#9e5c24]">
+              <span className="h-px w-8 bg-[#c27838]" aria-hidden="true" />
               Hikâyemiz
             </p>
-            <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#1f242d] sm:text-5xl">
-              Bir durak,
-              <span className="block font-serif font-normal italic text-[#c47e12]">
-                binlerce sayfa.
+            <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[#2b211b] sm:text-5xl">
+              Sahabiye’de
+              <span className="block italic text-[#9e5c24]">
+                ikinci oturma odanız.
               </span>
             </h2>
-            <p className="mt-6 text-base leading-relaxed text-[#5b636b]">
-              Adını farklı hikâyeleri birleştiren tarihi köprüden alan Mostar Kitap
-              &amp; Kahve, şehrin hızından uzaklaşıp nefes almak isteyenler için
-              kuruldu. İster sabahın ilk filtre kahvesiyle kitabınızın yeni
-              bölümüne başlayın, ister akşamüstü dostlarınızla sakin bir sohbete
+            <p className="mt-6 text-base leading-relaxed text-[#6b5d54]">
+              Adını farklı hikâyeleri birleştiren tarihi köprüden alan Mostar
+              Kitap &amp; Kahve, günün telaşından uzaklaşıp nefes almak
+              isteyenler için kuruldu. İster sabah filtre kahvenizle yeni bir
+              bölüme başlayın, ister akşamüstü dostlarınızla uzun bir sohbete
               oturun.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#5b636b]">
-              Raflarımızdaki her kitap, fincanınızdaki her demleme aynı özenin
-              parçası: acele etmeden, keyifle vakit geçirebileceğiniz bir mahalle
-              kültürü.
+            <p className="mt-4 text-base leading-relaxed text-[#6b5d54]">
+              Raflarımızdaki her kitap ve tezgâhtan çıkan her fincan aynı özenin
+              parçası: acele etmeden, keyifle vakit geçirebileceğiniz samimi bir
+              mahalle durağı.
             </p>
 
-            <div className="mt-9 grid grid-cols-3 gap-4 rounded-2xl border border-[#e5ded0] bg-[#fdfbf7] p-5">
-              <div className="border-r border-[#e5ded0] pr-3">
-                <strong className="block text-2xl font-extrabold text-[#c47e12] sm:text-3xl">
+            <div className="mt-9 grid grid-cols-3 gap-4 rounded-2xl border border-[#e6ddd0] bg-[#f8f3eb]/80 p-5">
+              <div className="border-r border-[#e6ddd0] pr-3">
+                <strong className="block font-serif text-2xl font-semibold text-[#9e5c24] sm:text-3xl">
                   12+
                 </strong>
-                <span className="mt-1 block text-xs text-[#5b636b]">
+                <span className="mt-1 block text-xs text-[#6b5d54]">
                   Özel kahve
                 </span>
               </div>
-              <div className="border-r border-[#e5ded0] px-2">
-                <strong className="block text-2xl font-extrabold text-[#3a7d4c] sm:text-3xl">
+              <div className="border-r border-[#e6ddd0] px-2">
+                <strong className="block font-serif text-2xl font-semibold text-[#4b6b57] sm:text-3xl">
                   500+
                 </strong>
-                <span className="mt-1 block text-xs text-[#5b636b]">
+                <span className="mt-1 block text-xs text-[#6b5d54]">
                   Seçkin kitap
                 </span>
               </div>
               <div className="pl-2">
-                <strong className="block text-2xl font-extrabold text-[#1f242d] sm:text-3xl">
+                <strong className="block font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
                   7/7
                 </strong>
-                <span className="mt-1 block text-xs text-[#5b636b]">
+                <span className="mt-1 block text-xs text-[#6b5d54]">
                   Haftanın her günü
                 </span>
               </div>
@@ -209,7 +225,7 @@ export default function Home() {
         {/* Atmosphere Pillars */}
         <section
           id="atmosfer"
-          className="scroll-mt-24 border-y border-[#e5ded0] bg-[#1f242d] px-5 py-20 text-white sm:px-8 lg:px-10"
+          className="scroll-mt-24 border-y border-[#e6ddd0]/50 bg-[#2b211b]/90 px-5 py-20 text-[#f8f3eb] backdrop-blur-md sm:px-8 lg:px-10"
         >
           <div className="mx-auto max-w-[1320px]">
             <div
@@ -217,36 +233,36 @@ export default function Home() {
               className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
             >
               <div className="max-w-2xl">
-                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#f5cb75]">
-                  <span className="h-px w-8 bg-[#e39b26]" aria-hidden="true" />
-                  Mostar Deneyimi
+                <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#e3a86b]">
+                  <span className="h-px w-8 bg-[#c27838]" aria-hidden="true" />
+                  Mostar Atmosferi
                 </p>
-                <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.025em] sm:text-5xl">
+                <h2 className="mt-4 font-serif text-4xl font-medium leading-tight tracking-[-0.02em] sm:text-5xl">
                   Okumak, üretmek ve{" "}
-                  <span className="font-serif font-normal italic text-[#f5cb75]">
+                  <span className="italic text-[#e3a86b]">
                     dinlenmek için.
                   </span>
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-[#c6ccd4]">
-                Gürültüden uzak akustik, rahat oturma düzeni ve her masadan
-                ulaşılabilen kitaplıklarla günün her saatine uyum sağlar.
+              <p className="max-w-md text-sm leading-relaxed text-[#d7ccc2]">
+                Yumuşak aydınlatma, rahat koltuklar ve her masadan ulaşılabilen
+                kitaplıklarla günün her saatine uyum sağlayan sıcak bir ortam.
               </p>
             </div>
 
             <div data-reveal className="mt-12 grid gap-6 md:grid-cols-3">
-              {ATMOSPHERE_PILLARS.map((pillar, index) => (
+              {ATMOSPHERE_PILLARS.map((pillar) => (
                 <div
                   key={pillar.title}
-                  className="rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition hover:border-[#e39b26]/50 hover:bg-white/[0.07]"
+                  className="rounded-3xl border border-white/12 bg-white/[0.05] p-7 transition hover:border-[#e3a86b]/45 hover:bg-white/[0.08]"
                 >
-                  <span className="inline-grid h-9 w-9 place-items-center rounded-xl bg-[#e39b26]/15 text-xs font-extrabold text-[#f5cb75]">
-                    0{index + 1}
+                  <span className="inline-grid h-10 w-10 place-items-center rounded-2xl bg-[#c27838]/20 text-[#e3a86b]">
+                    {pillar.icon}
                   </span>
-                  <h3 className="mt-5 text-xl font-bold text-white">
+                  <h3 className="mt-5 font-serif text-2xl font-medium text-white">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#c6ccd4]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#d7ccc2]">
                     {pillar.description}
                   </p>
                 </div>
@@ -255,11 +271,11 @@ export default function Home() {
 
             <div
               data-reveal
-              className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-5"
+              className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/12 bg-white/[0.05] px-6 py-5"
             >
-              <p className="text-sm text-[#d4dae2]">
+              <p className="text-sm text-[#e6ddd0]">
                 Toplantı, kitap kulübü veya özel etkinlikleriniz için WhatsApp
-                üzerinden kolayca rezervasyon yapabilirsiniz.
+                üzerinden kolayca yer ayırtabilirsiniz.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <a
@@ -269,19 +285,18 @@ export default function Home() {
                   className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-xs font-bold text-[#0f2918] transition hover:bg-[#2ee070] active:scale-95"
                 >
                   <span>WhatsApp ile Rezervasyon</span>
-                  <span aria-hidden="true">↗</span>
                 </a>
                 <a
                   href="#menu"
-                  className="inline-flex h-11 items-center rounded-full bg-[#e39b26] px-5 text-xs font-bold text-[#1f242d] transition hover:bg-[#f0ad3e] active:scale-95"
+                  className="inline-flex h-11 items-center rounded-full bg-[#c27838] px-5 text-xs font-semibold text-[#fffdf9] transition hover:bg-[#d18746] active:scale-95"
                 >
                   Menüyü İncele
                 </a>
                 <a
                   href="#konum"
-                  className="inline-flex h-11 items-center rounded-full border border-white/25 px-5 text-xs font-bold text-white transition hover:border-white active:scale-95"
+                  className="inline-flex h-11 items-center rounded-full border border-white/25 px-5 text-xs font-semibold text-white transition hover:border-white active:scale-95"
                 >
-                  Konumu Gör ↗
+                  İletişim &amp; Konum
                 </a>
               </div>
             </div>
@@ -291,7 +306,7 @@ export default function Home() {
         {/* Menu Section */}
         <section
           id="menu"
-          className="scroll-mt-24 bg-[#f1ece1] px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
+          className="scroll-mt-24 bg-[#efe7da]/65 px-5 py-20 backdrop-blur-[2px] sm:px-8 lg:px-10 lg:py-28"
         >
           <div className="mx-auto max-w-[1320px]">
             <div
@@ -299,20 +314,18 @@ export default function Home() {
               className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
             >
               <div>
-                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#c47e12]">
-                  <span className="h-px w-8 bg-[#e39b26]" aria-hidden="true" />
+                <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#9e5c24]">
+                  <span className="h-px w-8 bg-[#c27838]" aria-hidden="true" />
                   Mostar’dan Seçkiler
                 </p>
-                <h2 className="mt-4 text-4xl font-extrabold tracking-[-0.03em] text-[#1f242d] sm:text-5xl">
+                <h2 className="mt-4 font-serif text-4xl font-medium tracking-[-0.02em] text-[#2b211b] sm:text-5xl">
                   Günün favorileri ve{" "}
-                  <span className="font-serif font-normal italic text-[#c47e12]">
-                    tam menü.
-                  </span>
+                  <span className="italic text-[#9e5c24]">tam menü.</span>
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-relaxed text-[#5b636b]">
-                İmza içeceklerimizi keşfedin veya kategorilere göre sıcak, soğuk
-                kahve ve günlük tatlı seçeneklerimizi inceleyin.
+              <p className="max-w-md text-sm leading-relaxed text-[#6b5d54]">
+                İmza içeceklerimizi keşfedin veya sıcak, soğuk kahve ve günlük
+                tatlı seçeneklerimize göz atın.
               </p>
             </div>
 
@@ -330,14 +343,14 @@ export default function Home() {
             className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"
           >
             <div>
-              <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#c47e12]">
-                <span className="h-px w-8 bg-[#e39b26]" aria-hidden="true" />
+              <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#9e5c24]">
+                <span className="h-px w-8 bg-[#c27838]" aria-hidden="true" />
                 Misafir Notları
               </p>
-              <h2 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#1f242d] sm:text-5xl">
-                Sıcak kalplerden
-                <span className="block font-serif font-normal italic text-[#c47e12]">
-                  iyi sözler.
+              <h2 className="mt-4 font-serif text-4xl font-medium leading-[1.08] tracking-[-0.02em] text-[#2b211b] sm:text-5xl">
+                Masanızdan kalan
+                <span className="block italic text-[#9e5c24]">
+                  güzel anılar.
                 </span>
               </h2>
             </div>
@@ -346,21 +359,21 @@ export default function Home() {
               href={SITE_INFO.mapsSearchUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-3.5 rounded-2xl border border-[#e5ded0] bg-white px-4 py-3 shadow-sm transition hover:border-[#1f242d]"
+              className="inline-flex w-fit items-center gap-3.5 rounded-2xl border border-[#e6ddd0] bg-[#fffdf9]/85 px-4 py-3 shadow-sm backdrop-blur-md transition hover:border-[#2b211b]"
             >
               <span
-                className="grid h-10 w-10 place-items-center rounded-full border border-[#e5ded0] font-serif text-lg font-black text-[#4285f4]"
+                className="grid h-10 w-10 place-items-center rounded-full border border-[#e6ddd0] font-serif text-lg font-bold text-[#4285f4]"
                 aria-hidden="true"
               >
                 G
               </span>
               <span>
-                <strong className="block text-xs font-bold text-[#1f242d]">
+                <strong className="block text-xs font-semibold text-[#2b211b]">
                   Google Haritalar
                 </strong>
-                <small className="mt-0.5 block text-[11px] text-[#5b636b]">
-                  <span className="mr-1 text-[#e39b26]">★★★★★</span>
-                  Yorumları incele ↗
+                <small className="mt-0.5 block text-[11px] text-[#6b5d54]">
+                  <span className="mr-1 text-[#c27838]">★★★★★</span>
+                  Yorumları incele
                 </small>
               </span>
             </a>
@@ -370,31 +383,31 @@ export default function Home() {
             {GUEST_REVIEWS.map((review, index) => (
               <article
                 key={review.name}
-                className={`flex flex-col justify-between rounded-[24px] border border-[#e5ded0] p-7 shadow-sm transition hover:-translate-y-1 ${
-                  index === 1 ? "bg-[#f3ead6]" : "bg-[#fdfbf7]"
+                className={`flex flex-col justify-between rounded-3xl border border-[#e6ddd0] p-7 shadow-sm backdrop-blur-md transition hover:-translate-y-1 ${
+                  index === 1 ? "bg-[#f3eadb]/90" : "bg-[#fffdf9]/85"
                 }`}
               >
                 <div>
                   <div
-                    className="text-xs tracking-[0.2em] text-[#e39b26]"
+                    className="text-xs tracking-[0.2em] text-[#c27838]"
                     aria-label="5 üzerinden 5 yıldız"
                   >
                     ★★★★★
                   </div>
-                  <blockquote className="mt-5 font-serif text-lg leading-relaxed text-[#1f242d]">
+                  <blockquote className="mt-5 font-serif text-xl italic leading-relaxed text-[#2b211b]">
                     “{review.text}”
                   </blockquote>
                 </div>
 
-                <div className="mt-7 flex items-center gap-3 border-t border-[#e5ded0]/80 pt-5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#1f242d] text-xs font-bold text-white">
+                <div className="mt-7 flex items-center gap-3 border-t border-[#e6ddd0]/80 pt-5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#2b211b] text-xs font-semibold text-[#f8f3eb]">
                     {review.name.charAt(0)}
                   </span>
                   <div>
-                    <strong className="block text-sm font-bold text-[#1f242d]">
+                    <strong className="block text-sm font-semibold text-[#2b211b]">
                       {review.name}
                     </strong>
-                    <small className="block text-xs text-[#5b636b]">
+                    <small className="block text-xs text-[#6b5d54]">
                       {review.role}
                     </small>
                   </div>
@@ -404,35 +417,35 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Location & Visit */}
+        {/* Location & Contact */}
         <section
           id="konum"
           className="scroll-mt-24 mx-auto max-w-[1320px] px-5 pb-20 sm:px-8 lg:px-10 lg:pb-24"
         >
           <div
             data-reveal
-            className="grid overflow-hidden rounded-[28px] border border-[#e5ded0] bg-[#fdfbf7] shadow-sm lg:grid-cols-[40%_60%]"
+            className="grid overflow-hidden rounded-[32px] border border-[#e6ddd0] bg-[#fffdf9]/88 shadow-sm backdrop-blur-md lg:grid-cols-[42%_58%]"
           >
             <div className="flex flex-col justify-between p-8 sm:p-10 lg:p-12">
               <div>
-                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-[#c47e12]">
-                  <span className="h-px w-8 bg-[#e39b26]" aria-hidden="true" />
-                  Konum &amp; Ziyaret
+                <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#9e5c24]">
+                  <span className="h-px w-8 bg-[#c27838]" aria-hidden="true" />
+                  Konum &amp; İletişim
                 </p>
-                <h2 className="mt-4 text-3xl font-extrabold leading-tight tracking-[-0.03em] text-[#1f242d] sm:text-4xl">
-                  Bizi bulmak
-                  <span className="block font-serif font-normal italic text-[#c47e12]">
-                    çok kolay.
+                <h2 className="mt-4 font-serif text-4xl font-medium leading-tight tracking-[-0.02em] text-[#2b211b] sm:text-5xl">
+                  Kahveye
+                  <span className="block italic text-[#9e5c24]">
+                    bekleriz.
                   </span>
                 </h2>
 
-                <div className="mt-8 space-y-5 text-sm text-[#5b636b]">
+                <div className="mt-8 space-y-5 text-sm text-[#6b5d54]">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f242d]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2b211b]">
                       Adres
                     </p>
                     <address className="mt-1.5 not-italic leading-relaxed">
-                      <strong className="block font-semibold text-[#1f242d]">
+                      <strong className="block font-semibold text-[#2b211b]">
                         {SITE_INFO.brand}
                       </strong>
                       {SITE_INFO.addressLine1}
@@ -442,17 +455,17 @@ export default function Home() {
                   </div>
 
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f242d]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2b211b]">
                       Çalışma Saatleri
                     </p>
                     <p className="mt-1.5 flex items-center gap-2">
                       <span
-                        className="h-2 w-2 rounded-full bg-[#3a7d4c]"
+                        className="h-2 w-2 rounded-full bg-[#4b6b57]"
                         aria-hidden="true"
                       />
                       <span>
                         {SITE_INFO.days}:{" "}
-                        <strong className="text-[#1f242d]">
+                        <strong className="text-[#2b211b]">
                           {SITE_INFO.hours}
                         </strong>
                       </span>
@@ -460,39 +473,50 @@ export default function Home() {
                   </div>
 
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f242d]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2b211b]">
                       İletişim
                     </p>
                     <div className="mt-2 flex flex-col gap-2">
                       <a
                         href={SITE_INFO.phoneHref}
-                        className="inline-flex w-fit items-center gap-2 font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
+                        className="inline-flex w-fit items-center gap-2 font-semibold text-[#2b211b] transition hover:text-[#9e5c24]"
                       >
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-[#9e5c24]" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
                         <span>{SITE_INFO.phone}</span>
                       </a>
                       <a
                         href={SITE_INFO.emailHref}
-                        className="inline-flex w-fit items-center gap-2 text-[#5b636b] transition hover:text-[#1f242d]"
+                        className="inline-flex w-fit items-center gap-2 text-[#6b5d54] transition hover:text-[#2b211b]"
                       >
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-[#9e5c24]" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <rect x="2" y="4" width="20" height="16" rx="2" />
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
                         <span>{SITE_INFO.email}</span>
                       </a>
                       <a
                         href={SITE_INFO.instagramUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-fit items-center gap-2 text-[#5b636b] transition hover:text-[#c47e12]"
+                        className="inline-flex w-fit items-center gap-2 text-[#6b5d54] transition hover:text-[#9e5c24]"
                       >
-                        <span>Instagram: {SITE_INFO.instagramHandle}</span>
-                        <span aria-hidden="true">↗</span>
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-[#9e5c24]" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <rect x="2" y="2" width="20" height="20" rx="5" />
+                          <circle cx="12" cy="12" r="4" />
+                          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>{SITE_INFO.instagramHandle}</span>
                       </a>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-[#e5ded0] bg-[#faf7f2] p-4">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f242d]">
+                  <div className="rounded-2xl border border-[#e6ddd0] bg-[#f8f3eb]/90 p-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2b211b]">
                       Toplantı &amp; Etkinlik Rezervasyonu
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#5b636b]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#6b5d54]">
                       Toplantı, okuma grubu veya özel etkinlik rezervasyonları
                       için WhatsApp üzerinden bize ulaşabilirsiniz.
                     </p>
@@ -520,21 +544,23 @@ export default function Home() {
                   href={SITE_INFO.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#1f242d] pl-5 pr-2 text-xs font-bold text-white transition hover:bg-[#2b323d] active:scale-95"
+                  className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#2b211b] pl-5 pr-2 text-xs font-semibold text-[#f8f3eb] transition hover:bg-[#3d3028] active:scale-95"
                 >
                   <span>Yol Tarifi Al</span>
                   <span
-                    className="grid h-8 w-8 place-items-center rounded-full bg-[#e39b26] text-sm text-[#1f242d] transition-transform group-hover:translate-x-0.5"
+                    className="grid h-8 w-8 place-items-center rounded-full bg-[#c27838] text-[#fffdf9] transition-transform group-hover:translate-x-0.5"
                     aria-hidden="true"
                   >
-                    ↗
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M7 17L17 7M17 7H8M17 7v9" />
+                    </svg>
                   </span>
                 </a>
                 <a
                   href={SITE_INFO.mapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center rounded-full border border-[#e5ded0] bg-white px-5 text-xs font-bold text-[#1f242d] transition hover:border-[#1f242d] active:scale-95"
+                  className="inline-flex h-12 items-center rounded-full border border-[#e6ddd0] bg-[#fffdf9] px-5 text-xs font-semibold text-[#2b211b] transition hover:border-[#2b211b] active:scale-95"
                 >
                   Haritada Gör
                 </a>
@@ -542,7 +568,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="min-h-[340px] border-t border-[#e5ded0] bg-[#ece5d8] lg:min-h-[460px] lg:border-l lg:border-t-0">
+            <div className="min-h-[340px] border-t border-[#e6ddd0] bg-[#efe7da] lg:min-h-[460px] lg:border-l lg:border-t-0">
               <iframe
                 title="Mostar Kitap Kahve konumu"
                 src={SITE_INFO.mapsEmbedUrl}
@@ -557,7 +583,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#e5ded0] bg-[#faf7f2]">
+      <footer className="relative z-10 border-t border-[#e6ddd0] bg-[#f8f3eb]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-8 px-5 py-10 sm:flex-row sm:items-center sm:px-8 lg:px-10">
           <div className="flex items-center gap-4">
             <Image
@@ -567,8 +593,8 @@ export default function Home() {
               height={62}
               className="h-12 w-auto object-contain mix-blend-multiply"
             />
-            <div className="hidden border-l border-[#e5ded0] pl-4 text-xs text-[#5b636b] sm:block">
-              <p className="font-semibold text-[#1f242d]">
+            <div className="hidden border-l border-[#e6ddd0] pl-4 text-xs text-[#6b5d54] sm:block">
+              <p className="font-semibold text-[#2b211b]">
                 {SITE_INFO.addressLine1}
               </p>
               <p className="mt-0.5">
@@ -577,14 +603,14 @@ export default function Home() {
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                 <a
                   href={SITE_INFO.phoneHref}
-                  className="font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
+                  className="font-semibold text-[#2b211b] transition hover:text-[#9e5c24]"
                 >
                   {SITE_INFO.phone}
                 </a>
                 <span aria-hidden="true">·</span>
                 <a
                   href={SITE_INFO.emailHref}
-                  className="transition hover:text-[#1f242d]"
+                  className="transition hover:text-[#2b211b]"
                 >
                   {SITE_INFO.email}
                 </a>
@@ -592,40 +618,40 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#5b636b]">
-            <a href="#hakkimizda" className="transition hover:text-[#1f242d]">
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#6b5d54]">
+            <a href="#hakkimizda" className="transition hover:text-[#2b211b]">
               Hikâyemiz
             </a>
-            <a href="#atmosfer" className="transition hover:text-[#1f242d]">
+            <a href="#atmosfer" className="transition hover:text-[#2b211b]">
               Ortam
             </a>
-            <a href="#menu" className="transition hover:text-[#1f242d]">
+            <a href="#menu" className="transition hover:text-[#2b211b]">
               Menü
             </a>
-            <a href="#yorumlar" className="transition hover:text-[#1f242d]">
+            <a href="#yorumlar" className="transition hover:text-[#2b211b]">
               Misafirler
             </a>
-            <a href="#konum" className="transition hover:text-[#1f242d]">
-              Konum
+            <a href="#konum" className="transition hover:text-[#2b211b]">
+              İletişim
             </a>
             <a
               href="#"
               aria-label="Sayfa başına dön"
-              className="inline-flex h-9 items-center gap-1 rounded-full border border-[#e5ded0] bg-white px-3.5 text-xs font-bold text-[#1f242d] transition hover:border-[#1f242d]"
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-[#e6ddd0] bg-[#fffdf9] px-3.5 text-xs font-semibold text-[#2b211b] transition hover:border-[#2b211b]"
             >
-              Yukarı ↑
+              Yukarı
             </a>
             <a
               href={SITE_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="grid h-10 w-10 place-items-center rounded-full border border-[#e5ded0] bg-white text-[#1f242d] transition hover:border-[#1f242d] hover:bg-[#1f242d] hover:text-white"
+              className="grid h-10 w-10 place-items-center rounded-full border border-[#e6ddd0] bg-[#fffdf9] text-[#2b211b] transition hover:border-[#2b211b] hover:bg-[#2b211b] hover:text-[#f8f3eb]"
             >
               <svg
                 viewBox="0 0 24 24"
                 className="h-4 w-4 fill-none stroke-current"
-                strokeWidth="1.9"
+                strokeWidth="1.7"
               >
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4" />

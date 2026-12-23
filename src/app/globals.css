@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
 }
 
 :root {
-  --paper: #faf7f2;
-  --surface: #ffffff;
-  --cream: #f1ece1;
-  --ink: #1f242d;
-  --muted: #5b636b;
-  --amber: #e39b26;
-  --amber-deep: #c47e12;
-  --sage: #3a7d4c;
-  --line: #e5ded0;
+  --paper: #f8f3eb;
+  --surface: #fffdf9;
+  --cream: #efe7da;
+  --ink: #2b211b;
+  --muted: #6b5d54;
+  --amber: #c27838;
+  --amber-deep: #9e5c24;
+  --sage: #4b6b57;
+  --line: #e6ddd0;
 }
 
 html {
@@ -49,8 +49,8 @@ body {
 }
 
 ::selection {
-  background: #f2be5c;
-  color: #1f242d;
+  background: #e9c9a8;
+  color: #2b211b;
 }
 
 @media (prefers-reduced-motion: no-preference) {

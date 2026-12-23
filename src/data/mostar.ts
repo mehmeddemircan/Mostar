@@ -60,21 +60,21 @@ export const SITE_INFO = {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     src: "/mostar-bar.jpg",
-    alt: "Mostar Kitap ve Kahve barı ve sıcak ahşap iç mekânı",
-    caption: "Ahşap dokular, yeşil bitkiler ve taze demlenen kahveler",
-    tag: "Mostar İç Mekân",
+    alt: "Mostar Kitap ve Kahve barı, ahşap dokular ve yeşil bitkiler",
+    caption: "Barımızda taze demlenen kahveler, tahtada yazdığı gibi: muhabbet sonsuz.",
+    tag: "Kahve Barı",
   },
   {
-    src: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=88",
-    alt: "Özenle demlenen kahve barı",
-    caption: "Her fincanda dengeli kavrum, her masada sakinlik",
-    tag: "Nitelikli Kahve",
+    src: "/mostar-kitaplik.jpg",
+    alt: "Mostar Kitap ve Kahve ahşap masaları ve geniş kitaplıkları",
+    caption: "Gün ışığı alan ahşap masalarda kitabını aç, dilediğin kadar kal.",
+    tag: "Okuma Alanı",
   },
   {
-    src: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1600&q=88",
-    alt: "Kitap okuma ve çalışma alanı",
-    caption: "500’ü aşkın seçkin kitapla gün boyu keyifli bir mola",
-    tag: "Kitap Arşivi",
+    src: "/mostar-kose.jpg",
+    alt: "Mostar Kitabevi renkli kitap rafları ve sıcak köşesi",
+    caption: "Edebiyattan tarihe uzanan raflar arasında kendi köşeni bul.",
+    tag: "Kitap Köşesi",
   },
 ];
 

@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const cormorant = Cormorant_Garamond({
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-newsreader",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "tr_TR",
     siteName: "Mostar Kitap & Kahve",
-    title: "Mostar Kitap & Kahve | Günün ritmi, bir sayfada kalsın",
+    title: "Mostar Kitap & Kahve | Sahabiye, Kayseri",
     description:
       "Sahabiye, Kayseri’de sakin bir okuma köşesi, 500+ seçkin kitap ve özenle demlenen imza kahveler.",
     images: [
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf7f2",
+  themeColor: "#f8f3eb",
   width: "device-width",
   initialScale: 1,
 };
@@ -76,9 +76,9 @@ export default function RootLayout({
   return (
     <html
       lang="tr"
-      className={`${plusJakartaSans.variable} ${newsreader.variable}`}
+      className={`${dmSans.variable} ${cormorant.variable}`}
     >
-      <body className="min-h-screen bg-[#faf7f2] font-sans text-[#1f242d] antialiased">
+      <body className="min-h-screen bg-[#f8f3eb] font-sans text-[#2b211b] antialiased">
         {children}
       </body>
     </html>
