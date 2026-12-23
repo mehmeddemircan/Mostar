@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CopyAddressButton } from "@/components/CopyAddressButton";
+import { HeroBackdrop } from "@/components/HeroBackdrop";
 import { HeroSlider } from "@/components/HeroSlider";
 import { MenuShowcase } from "@/components/MenuShowcase";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -32,12 +33,14 @@ export default function Home() {
 
       <main>
         {/* Hero */}
-        <section className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 lg:pb-24 lg:pt-36">
-          <div className="max-w-xl">
-            <p className="inline-flex items-center gap-3 rounded-full border border-[#e5ded0] bg-[#fdfbf7] px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#5b636b]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#e39b26]" aria-hidden="true" />
-              Kitap · Nitelikli Kahve · Sohbet
-            </p>
+        <section className="relative overflow-hidden">
+          <HeroBackdrop />
+          <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-28 sm:px-8 sm:pt-32 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-10 lg:pb-24 lg:pt-36">
+            <div className="max-w-xl">
+              <p className="inline-flex items-center gap-3 rounded-full border border-[#e5ded0]/90 bg-[#fdfbf7]/85 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#5b636b] shadow-sm backdrop-blur-md">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e39b26]" aria-hidden="true" />
+                Kitap · Nitelikli Kahve · Sohbet
+              </p>
 
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-[-0.035em] text-[#1f242d] sm:text-6xl lg:text-[68px]">
               Günün ritmi,
@@ -77,29 +80,30 @@ export default function Home() {
               </a>
             </div>
 
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-[#e5ded0] pt-6">
-              <div>
-                <dt className="text-xs font-medium text-[#5b636b]">Kitap Arşivi</dt>
-                <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
-                  500+
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs font-medium text-[#5b636b]">Özel Reçete</dt>
-                <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
-                  12+
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs font-medium text-[#5b636b]">Konum</dt>
-                <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
-                  Sahabiye
-                </dd>
-              </div>
-            </dl>
-          </div>
+              <dl className="mt-10 grid grid-cols-3 gap-4 rounded-2xl border border-[#e5ded0]/80 bg-[#fdfbf7]/75 p-4 backdrop-blur-md sm:p-5">
+                <div>
+                  <dt className="text-xs font-medium text-[#5b636b]">Kitap Arşivi</dt>
+                  <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
+                    500+
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-[#5b636b]">Özel Reçete</dt>
+                  <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
+                    12+
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium text-[#5b636b]">Konum</dt>
+                  <dd className="mt-1 text-xl font-extrabold text-[#1f242d] sm:text-2xl">
+                    Sahabiye
+                  </dd>
+                </div>
+              </dl>
+            </div>
 
-          <HeroSlider />
+            <HeroSlider />
+          </div>
         </section>
 
         {/* Architectural Divider Strip */}
@@ -459,12 +463,29 @@ export default function Home() {
                     <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f242d]">
                       İletişim
                     </p>
-                    <a
-                      href={SITE_INFO.phoneHref}
-                      className="mt-1.5 inline-flex items-center gap-2 font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
-                    >
-                      <span>{SITE_INFO.phone}</span>
-                    </a>
+                    <div className="mt-2 flex flex-col gap-2">
+                      <a
+                        href={SITE_INFO.phoneHref}
+                        className="inline-flex w-fit items-center gap-2 font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
+                      >
+                        <span>{SITE_INFO.phone}</span>
+                      </a>
+                      <a
+                        href={SITE_INFO.emailHref}
+                        className="inline-flex w-fit items-center gap-2 text-[#5b636b] transition hover:text-[#1f242d]"
+                      >
+                        <span>{SITE_INFO.email}</span>
+                      </a>
+                      <a
+                        href={SITE_INFO.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-fit items-center gap-2 text-[#5b636b] transition hover:text-[#c47e12]"
+                      >
+                        <span>Instagram: {SITE_INFO.instagramHandle}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    </div>
                   </div>
 
                   <div className="rounded-2xl border border-[#e5ded0] bg-[#faf7f2] p-4">
@@ -553,12 +574,21 @@ export default function Home() {
               <p className="mt-0.5">
                 {SITE_INFO.days} · {SITE_INFO.hours}
               </p>
-              <a
-                href={SITE_INFO.phoneHref}
-                className="mt-0.5 inline-block font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
-              >
-                {SITE_INFO.phone}
-              </a>
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                <a
+                  href={SITE_INFO.phoneHref}
+                  className="font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
+                >
+                  {SITE_INFO.phone}
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={SITE_INFO.emailHref}
+                  className="transition hover:text-[#1f242d]"
+                >
+                  {SITE_INFO.email}
+                </a>
+              </div>
             </div>
           </div>
 

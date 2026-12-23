@@ -38,10 +38,14 @@ export const SITE_INFO = {
   brand: "Mostar Kitap & Kahve",
   hours: "09:00 – 23:00",
   days: "Her gün açık",
-  phone: "+90 545 604 15 39",
-  phoneHref: "tel:+905456041539",
+  phone: "0507 725 94 91",
+  phoneHref: "tel:+905077259491",
+  email: "mostarkitapkahve@gmail.com",
+  emailHref: "mailto:mostarkitapkahve@gmail.com",
+  instagramHandle: "@mostarkitapvekahve",
+  instagramUrl: "https://www.instagram.com/mostarkitapvekahve/",
   whatsappReservationUrl:
-    "https://wa.me/905456041539?text=Merhaba%2C%20toplant%C4%B1%20ve%20etkinlik%20rezervasyonu%20i%C3%A7in%20bilgi%20almak%20istiyorum.",
+    "https://wa.me/905077259491?text=Merhaba%2C%20toplant%C4%B1%20ve%20etkinlik%20rezervasyonu%20i%C3%A7in%20ileti%C5%9Fime%20ge%C3%A7mek%20istiyorum.",
   addressLine1: "Sahabiye, Açık Sk. No:8/C",
   addressLine2: "38010 Kocasinan / Kayseri",
   fullAddress: "Mostar Kitap Kahve, Sahabiye, Açık Sk. No:8/C, 38010 Kocasinan / Kayseri",
@@ -51,15 +55,14 @@ export const SITE_INFO = {
     "https://www.google.com/maps/dir/?api=1&destination=Mostar+Kitap+Kahve,+Sahabiye,+A%C3%A7%C4%B1k+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri",
   mapsEmbedUrl:
     "https://www.google.com/maps?q=Mostar+Kitap+Kahve,+Sahabiye,+Açık+Sk.+No:8/C,+38010+Kocasinan/Kayseri&output=embed",
-  instagramUrl: "https://www.instagram.com/",
 } as const;
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    src: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=88",
-    alt: "Mostar Kitap ve Kahve sıcak iç mekân atmosferi",
-    caption: "Taze çekilmiş çekirdekler ve dingin okuma köşeleri",
-    tag: "Sahabiye · Kayseri",
+    src: "/mostar-bar.jpg",
+    alt: "Mostar Kitap ve Kahve barı ve sıcak ahşap iç mekânı",
+    caption: "Ahşap dokular, yeşil bitkiler ve taze demlenen kahveler",
+    tag: "Mostar İç Mekân",
   },
   {
     src: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=88",
