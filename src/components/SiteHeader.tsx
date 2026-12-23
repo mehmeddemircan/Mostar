@@ -56,7 +56,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e6ddd0]/85 bg-[#f8f3eb]/82 backdrop-blur-xl">
-      <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[88px] max-w-[1320px] items-center justify-between gap-4 px-5 sm:h-24 sm:px-8 lg:px-10">
         <a
           href="#"
           className="flex items-center gap-3 rounded-xl transition-opacity hover:opacity-90"
@@ -65,11 +65,11 @@ export function SiteHeader() {
           <Image
             src="/mostar-logo.jpeg"
             alt="Mostar Kitap & Kahve logosu"
-            width={176}
-            height={72}
+            width={240}
+            height={98}
             preload
             loading="eager"
-            className="h-12 w-auto object-contain mix-blend-multiply sm:h-[54px]"
+            className="h-16 w-auto object-contain mix-blend-multiply sm:h-[76px]"
           />
         </a>
 

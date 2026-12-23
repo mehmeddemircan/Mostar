@@ -586,9 +586,9 @@ export default function Home() {
             <Image
               src="/mostar-logo.jpeg"
               alt="Mostar Kitap ve Kahve"
-              width={150}
-              height={62}
-              className="h-12 w-auto object-contain mix-blend-multiply"
+              width={210}
+              height={86}
+              className="h-16 w-auto object-contain mix-blend-multiply sm:h-20"
             />
             <div className="hidden border-l border-[#e6ddd0] pl-4 text-xs text-[#6b5d54] sm:block">
               <p className="font-semibold text-[#2b211b]">
