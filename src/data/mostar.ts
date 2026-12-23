@@ -38,6 +38,10 @@ export const SITE_INFO = {
   brand: "Mostar Kitap & Kahve",
   hours: "09:00 – 23:00",
   days: "Her gün açık",
+  phone: "+90 545 604 15 39",
+  phoneHref: "tel:+905456041539",
+  whatsappReservationUrl:
+    "https://wa.me/905456041539?text=Merhaba%2C%20toplant%C4%B1%20ve%20etkinlik%20rezervasyonu%20i%C3%A7in%20bilgi%20almak%20istiyorum.",
   addressLine1: "Sahabiye, Açık Sk. No:8/C",
   addressLine2: "38010 Kocasinan / Kayseri",
   fullAddress: "Mostar Kitap Kahve, Sahabiye, Açık Sk. No:8/C, 38010 Kocasinan / Kayseri",

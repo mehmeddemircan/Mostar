@@ -30,7 +30,7 @@ export function HeroSlider() {
 
   return (
     <div
-      className="relative mx-auto w-full max-w-[580px] lg:ml-auto lg:max-w-none"
+      className="relative mx-auto w-full max-w-[580px] sm:pb-4 lg:ml-auto lg:max-w-none"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -66,7 +66,7 @@ export function HeroSlider() {
         ))}
 
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#161a21]/85 via-[#161a21]/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#161a21]/85 via-[#161a21]/40 to-transparent sm:h-64"
           aria-hidden="true"
         />
 
@@ -89,7 +89,7 @@ export function HeroSlider() {
           </button>
         </div>
 
-        <div className="absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-6">
+        <div className="absolute inset-x-5 bottom-5 z-10 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-20">
           <div className="max-w-xs text-white">
             <span className="inline-block rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#f5cb75] backdrop-blur-md">
               {current.tag}

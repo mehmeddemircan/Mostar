@@ -254,10 +254,19 @@ export default function Home() {
               className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-5"
             >
               <p className="text-sm text-[#d4dae2]">
-                Masanızı seçip taze demlenmiş kahvenizi yudumlamak için gün boyu
-                bekleriz.
+                Toplantı, kitap kulübü veya özel etkinlikleriniz için WhatsApp
+                üzerinden kolayca rezervasyon yapabilirsiniz.
               </p>
               <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={SITE_INFO.whatsappReservationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-xs font-bold text-[#0f2918] transition hover:bg-[#2ee070] active:scale-95"
+                >
+                  <span>WhatsApp ile Rezervasyon</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
                 <a
                   href="#menu"
                   className="inline-flex h-11 items-center rounded-full bg-[#e39b26] px-5 text-xs font-bold text-[#1f242d] transition hover:bg-[#f0ad3e] active:scale-95"
@@ -445,6 +454,43 @@ export default function Home() {
                       </span>
                     </p>
                   </div>
+
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f242d]">
+                      İletişim
+                    </p>
+                    <a
+                      href={SITE_INFO.phoneHref}
+                      className="mt-1.5 inline-flex items-center gap-2 font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
+                    >
+                      <span>{SITE_INFO.phone}</span>
+                    </a>
+                  </div>
+
+                  <div className="rounded-2xl border border-[#e5ded0] bg-[#faf7f2] p-4">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1f242d]">
+                      Toplantı &amp; Etkinlik Rezervasyonu
+                    </p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#5b636b]">
+                      Toplantı, okuma grubu veya özel etkinlik rezervasyonları
+                      için WhatsApp üzerinden bize ulaşabilirsiniz.
+                    </p>
+                    <a
+                      href={SITE_INFO.whatsappReservationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#25D366] px-4 text-xs font-bold text-[#0f2918] transition hover:bg-[#2ee070] active:scale-95"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-4 w-4 fill-current"
+                        aria-hidden="true"
+                      >
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.08c-.24.68-1.42 1.31-1.97 1.39-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.25.6.84 2.06.91 2.21.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.31-.13.61.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.75.83 2.05.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z" />
+                      </svg>
+                      <span>WhatsApp’tan İletişime Geç</span>
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -507,6 +553,12 @@ export default function Home() {
               <p className="mt-0.5">
                 {SITE_INFO.days} · {SITE_INFO.hours}
               </p>
+              <a
+                href={SITE_INFO.phoneHref}
+                className="mt-0.5 inline-block font-semibold text-[#1f242d] transition hover:text-[#c47e12]"
+              >
+                {SITE_INFO.phone}
+              </a>
             </div>
           </div>
 
