@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CopyAddressButton } from "@/components/CopyAddressButton";
 import { HeroSlider } from "@/components/HeroSlider";
 import { MenuShowcase } from "@/components/MenuShowcase";
 import { RevealObserver } from "@/components/RevealObserver";
@@ -54,7 +55,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#menu"
-                className="group inline-flex h-13 items-center gap-4 rounded-full bg-[#1f242d] pl-6 pr-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#2b323d]"
+                className="group inline-flex h-[52px] items-center gap-4 rounded-full bg-[#1f242d] pl-6 pr-2 text-sm font-bold text-white shadow-sm transition hover:bg-[#2b323d] active:scale-[0.98]"
               >
                 <span>Menüyü Keşfet</span>
                 <span
@@ -67,7 +68,7 @@ export default function Home() {
 
               <a
                 href="#hakkimizda"
-                className="inline-flex h-13 items-center gap-2 rounded-full border border-[#d9d0c0] bg-white/70 px-6 text-sm font-bold text-[#1f242d] transition hover:border-[#1f242d] hover:bg-white"
+                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-[#d9d0c0] bg-white/80 px-6 text-sm font-bold text-[#1f242d] transition hover:border-[#1f242d] hover:bg-white active:scale-[0.98]"
               >
                 <span>Hikâyemiz</span>
                 <span className="text-[#c47e12]" aria-hidden="true">
@@ -123,7 +124,7 @@ export default function Home() {
         {/* Story / About */}
         <section
           id="hakkimizda"
-          className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-28"
+          className="scroll-mt-24 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-28"
         >
           <div data-reveal className="relative">
             <div className="relative aspect-[4/4.3] overflow-hidden rounded-t-[200px] rounded-b-[24px] border border-[#e5ded0] bg-[#ece5d8] shadow-[0_24px_60px_-24px_rgba(31,36,45,0.22)]">
@@ -204,7 +205,7 @@ export default function Home() {
         {/* Atmosphere Pillars */}
         <section
           id="atmosfer"
-          className="border-y border-[#e5ded0] bg-[#1f242d] px-5 py-20 text-white sm:px-8 lg:px-10"
+          className="scroll-mt-24 border-y border-[#e5ded0] bg-[#1f242d] px-5 py-20 text-white sm:px-8 lg:px-10"
         >
           <div className="mx-auto max-w-[1320px]">
             <div
@@ -247,13 +248,37 @@ export default function Home() {
                 </div>
               ))}
             </div>
+
+            <div
+              data-reveal
+              className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-5"
+            >
+              <p className="text-sm text-[#d4dae2]">
+                Masanızı seçip taze demlenmiş kahvenizi yudumlamak için gün boyu
+                bekleriz.
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="#menu"
+                  className="inline-flex h-11 items-center rounded-full bg-[#e39b26] px-5 text-xs font-bold text-[#1f242d] transition hover:bg-[#f0ad3e] active:scale-95"
+                >
+                  Menüyü İncele
+                </a>
+                <a
+                  href="#konum"
+                  className="inline-flex h-11 items-center rounded-full border border-white/25 px-5 text-xs font-bold text-white transition hover:border-white active:scale-95"
+                >
+                  Konumu Gör ↗
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Menu Section */}
         <section
           id="menu"
-          className="bg-[#f1ece1] px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
+          className="scroll-mt-24 bg-[#f1ece1] px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
         >
           <div className="mx-auto max-w-[1320px]">
             <div
@@ -285,7 +310,7 @@ export default function Home() {
         {/* Guest Reviews */}
         <section
           id="yorumlar"
-          className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
+          className="scroll-mt-24 mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28"
         >
           <div
             data-reveal
@@ -369,7 +394,7 @@ export default function Home() {
         {/* Location & Visit */}
         <section
           id="konum"
-          className="mx-auto max-w-[1320px] px-5 pb-20 sm:px-8 lg:px-10 lg:pb-24"
+          className="scroll-mt-24 mx-auto max-w-[1320px] px-5 pb-20 sm:px-8 lg:px-10 lg:pb-24"
         >
           <div
             data-reveal
@@ -428,7 +453,7 @@ export default function Home() {
                   href={SITE_INFO.mapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#1f242d] pl-5 pr-2 text-xs font-bold text-white transition hover:bg-[#2b323d]"
+                  className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#1f242d] pl-5 pr-2 text-xs font-bold text-white transition hover:bg-[#2b323d] active:scale-95"
                 >
                   <span>Yol Tarifi Al</span>
                   <span
@@ -442,10 +467,11 @@ export default function Home() {
                   href={SITE_INFO.mapsSearchUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center rounded-full border border-[#e5ded0] bg-white px-5 text-xs font-bold text-[#1f242d] transition hover:border-[#1f242d]"
+                  className="inline-flex h-12 items-center rounded-full border border-[#e5ded0] bg-white px-5 text-xs font-bold text-[#1f242d] transition hover:border-[#1f242d] active:scale-95"
                 >
                   Haritada Gör
                 </a>
+                <CopyAddressButton address={SITE_INFO.fullAddress} />
               </div>
             </div>
 
@@ -488,6 +514,9 @@ export default function Home() {
             <a href="#hakkimizda" className="transition hover:text-[#1f242d]">
               Hikâyemiz
             </a>
+            <a href="#atmosfer" className="transition hover:text-[#1f242d]">
+              Ortam
+            </a>
             <a href="#menu" className="transition hover:text-[#1f242d]">
               Menü
             </a>
@@ -496,6 +525,13 @@ export default function Home() {
             </a>
             <a href="#konum" className="transition hover:text-[#1f242d]">
               Konum
+            </a>
+            <a
+              href="#"
+              aria-label="Sayfa başına dön"
+              className="inline-flex h-9 items-center gap-1 rounded-full border border-[#e5ded0] bg-white px-3.5 text-xs font-bold text-[#1f242d] transition hover:border-[#1f242d]"
+            >
+              Yukarı ↑
             </a>
             <a
               href={SITE_INFO.instagramUrl}

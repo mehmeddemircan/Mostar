@@ -10,6 +10,7 @@ export interface SignatureDrink {
   note: string;
   price: string;
   tag: string;
+  categoryId: MenuCategory["id"];
   image: string;
 }
 
@@ -39,6 +40,7 @@ export const SITE_INFO = {
   days: "Her gün açık",
   addressLine1: "Sahabiye, Açık Sk. No:8/C",
   addressLine2: "38010 Kocasinan / Kayseri",
+  fullAddress: "Mostar Kitap Kahve, Sahabiye, Açık Sk. No:8/C, 38010 Kocasinan / Kayseri",
   mapsSearchUrl:
     "https://www.google.com/maps/search/?api=1&query=Mostar+Kitap+Kahve,+Sahabiye,+A%C3%A7%C4%B1k+Sk.+No:8%2FC,+38010+Kocasinan%2FKayseri",
   mapsDirectionsUrl:
@@ -75,6 +77,7 @@ export const SIGNATURE_DRINKS: SignatureDrink[] = [
     note: "Bölgesel seçki çekirdeklerden dengeli ve temiz içimli günlük demleme",
     price: "180 ₺",
     tag: "İmza Seçki",
+    categoryId: "sicak",
     image:
       "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=88",
   },
@@ -83,6 +86,7 @@ export const SIGNATURE_DRINKS: SignatureDrink[] = [
     note: "18 saat soğuk demleme ile kadifemsi gövde ve kakao notaları",
     price: "210 ₺",
     tag: "18 Saat Demleme",
+    categoryId: "soguk",
     image:
       "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=88",
   },
@@ -91,6 +95,7 @@ export const SIGNATURE_DRINKS: SignatureDrink[] = [
     note: "Karamelize Lotus kreması, vanilya ve çift shot espresso uyumu",
     price: "240 ₺",
     tag: "Çok Tercih Edilen",
+    categoryId: "sicak",
     image:
       "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=900&q=88",
   },
