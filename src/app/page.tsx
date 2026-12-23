@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { CopyAddressButton } from "@/components/CopyAddressButton";
+import { HeroSlider } from "@/components/HeroSlider";
 import { MenuShowcase } from "@/components/MenuShowcase";
 import { RevealObserver } from "@/components/RevealObserver";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -50,8 +51,8 @@ export default function Home() {
 
       <main>
         {/* Hero */}
-        <section className="mx-auto max-w-[1320px] px-5 pb-14 pt-32 sm:px-8 sm:pt-36 lg:px-10 lg:pb-16">
-          <div className="max-w-3xl">
+        <section className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-16 pt-32 sm:px-8 sm:pt-36 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 lg:px-10 lg:pb-20">
+          <div className="max-w-xl">
             <p className="inline-flex items-center gap-2.5 rounded-full border border-[#e6ddd0] bg-[#faf7f2] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6b5d54]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#c27838]" aria-hidden="true" />
               Sahabiye, Kayseri · Kitap &amp; Kahve
@@ -97,7 +98,7 @@ export default function Home() {
               </a>
             </div>
 
-            <dl className="mt-10 grid max-w-xl grid-cols-3 gap-4 rounded-3xl border border-[#e6ddd0] bg-[#faf7f2] p-5">
+            <dl className="mt-10 grid grid-cols-3 gap-4 rounded-3xl border border-[#e6ddd0] bg-[#faf7f2] p-5">
               <div>
                 <dt className="text-xs font-medium text-[#6b5d54]">Kitap Arşivi</dt>
                 <dd className="mt-1 font-serif text-2xl font-semibold text-[#2b211b] sm:text-3xl">
@@ -118,6 +119,8 @@ export default function Home() {
               </div>
             </dl>
           </div>
+
+          <HeroSlider />
         </section>
 
         {/* Gallery */}
