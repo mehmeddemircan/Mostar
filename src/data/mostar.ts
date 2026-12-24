@@ -52,7 +52,7 @@ export const SITE_INFO = {
   instagramHandle: "@mostarkitapvekahve",
   instagramUrl: "https://www.instagram.com/mostarkitapvekahve/",
   whatsappReservationUrl:
-    "https://wa.me/905077259491?text=Merhaba%2C%20toplant%C4%B1%20ve%20etkinlik%20rezervasyonu%20i%C3%A7in%20ileti%C5%9Fime%20ge%C3%A7mek%20istiyorum.",
+    "https://wa.me/905434465467?text=Merhaba%2C%20toplant%C4%B1%20ve%20etkinlik%20rezervasyonu%20i%C3%A7in%20ileti%C5%9Fime%20ge%C3%A7mek%20istiyorum.",
   addressLine1: "Sahabiye, Açık Sk. No:8/C",
   addressLine2: "38010 Kocasinan / Kayseri",
   fullAddress:
