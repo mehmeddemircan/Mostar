@@ -45,8 +45,8 @@ export interface AtmospherePillar {
 export const SITE_INFO = {
   brand: "Mostar Kitap & Kahve",
   hours: "09:00 – 23:00",
-  phone: "0507 725 94 91",
-  phoneHref: "tel:+905077259491",
+  phone: "+90 543 446 54 67",
+  phoneHref: "tel:+905434465467",
   email: "mostarkitapkahve@gmail.com",
   emailHref: "mailto:mostarkitapkahve@gmail.com",
   instagramHandle: "@mostarkitapvekahve",
