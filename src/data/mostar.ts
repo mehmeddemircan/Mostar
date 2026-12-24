@@ -166,8 +166,38 @@ export interface LocalizedSiteCopy {
   mobileBar: {
     ariaLabel: string;
     menu: string;
+    library: string;
     reservation: string;
     location: string;
+  };
+  library: {
+    kicker: string;
+    headingLine1: string;
+    headingAccent: string;
+    pageTitleLine1: string;
+    pageTitleAccent: string;
+    backHome: string;
+    homeIntro: (titles: string, copies: string) => string;
+    statTitles: string;
+    statCopies: string;
+    statAuthors: string;
+    searchPlaceholder: string;
+    searchAria: string;
+    allCategories: string;
+    copiesBadge: (n: number) => string;
+    askBookBtn: string;
+    emptyResult: (query: string) => string;
+    resetFilters: string;
+    showingPreview: (shown: number, total: string) => string;
+    showingRange: (start: number, end: number, total: string) => string;
+    browseAllBtn: (titles: string) => string;
+    sortLabel: string;
+    sortFeatured: string;
+    sortTitle: string;
+    sortAuthor: string;
+    sortCopies: string;
+    prevPage: string;
+    nextPage: string;
   };
   notFound: {
     badge: string;
@@ -185,11 +215,12 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       navLabel: "Ana menü",
       mobileNavLabel: "Mobil menü",
       links: [
-        { href: "#menu", label: "Menü" },
-        { href: "#hakkimizda", label: "Hikâyemiz" },
-        { href: "#galeri", label: "Galeri & Ortam" },
-        { href: "#yorumlar", label: "Misafirler" },
-        { href: "#konum", label: "İletişim" },
+        { href: "/#menu", label: "Menü" },
+        { href: "/kitaplik", label: "Kitaplık" },
+        { href: "/#hakkimizda", label: "Hikâyemiz" },
+        { href: "/#galeri", label: "Galeri & Ortam" },
+        { href: "/#yorumlar", label: "Misafirler" },
+        { href: "/#konum", label: "İletişim" },
       ],
       openNow: `Şu an açık · ${SITE_INFO.hours}`,
       opensAt: "09:00’da açılır",
@@ -210,7 +241,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       menuCta: "Menüye Göz At",
       locationCta: "Konum & Yol Tarifi",
       stats: [
-        { label: "Kitap Arşivi", value: "500+" },
+        { label: "Kitap Arşivi", value: "1.136" },
         { label: "Özel Reçete", value: "12+" },
         { label: "Her Gün", value: "09–23" },
       ],
@@ -429,7 +460,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       p2: "Raflarımızdaki her kitap ve tezgâhtan çıkan her fincan aynı özenin parçası: acele etmeden, keyifle vakit geçirebileceğiniz samimi bir mahalle durağı.",
       stats: [
         { value: "12+", label: "Özel kahve", tone: "amber" },
-        { value: "500+", label: "Seçkin kitap", tone: "sage" },
+        { value: "1.136", label: "Seçkin kitap", tone: "sage" },
         { value: "7/7", label: "Haftanın her günü", tone: "ink" },
       ],
     },
@@ -442,7 +473,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       pillars: [
         {
           id: "books",
-          title: "Raflarda 500+ Kitap",
+          title: "Raflarda 1.136 Kitap",
           description:
             "Edebiyat, tarih, felsefe ve güncel romanlardan oluşan kitaplığımızdan dilediğinizi seçip kahvenize eşlik ettirebilirsiniz.",
         },
@@ -511,8 +542,41 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
     mobileBar: {
       ariaLabel: "Mobil hızlı erişim",
       menu: "Menü",
+      library: "Kitaplık",
       reservation: "Rezervasyon",
       location: "Konum",
+    },
+    library: {
+      kicker: "Mostar Kitaplığı",
+      headingLine1: "Raflarımızda",
+      headingAccent: "sizi bekleyen kitaplar.",
+      pageTitleLine1: "Mostar",
+      pageTitleAccent: "Kütüphane Kataloğu.",
+      backHome: "Ana Sayfaya Dön",
+      homeIntro: (titles, copies) =>
+        `Kafemizin raflarında yer alan ${titles} farklı eser ve toplam ${copies} kitap arasında ad, yazar veya ISBN ile arama yapabilirsiniz.`,
+      statTitles: "Farklı Eser",
+      statCopies: "Toplam Adet",
+      statAuthors: "Farklı Yazar",
+      searchPlaceholder: "Kitap adı, yazar veya ISBN ara...",
+      searchAria: "Kitaplık kataloğunda ara",
+      allCategories: "Tümü",
+      copiesBadge: (n) => `${n} Adet`,
+      askBookBtn: "Kitabı Sor",
+      emptyResult: (q) => `“${q}” aramasıyla eşleşen kitap bulunamadı.`,
+      resetFilters: "Filtreleri Temizle",
+      showingPreview: (shown, total) =>
+        `İlk ${shown} kitap gösteriliyor · Eşleşen toplam ${total} eser`,
+      showingRange: (start, end, total) =>
+        `${start} – ${end} arası gösteriliyor · Toplam ${total} eser`,
+      browseAllBtn: (titles) => `Tüm Kitaplığı Keşfet (${titles} Kitap)`,
+      sortLabel: "Sırala:",
+      sortFeatured: "Kütüphane Sırası",
+      sortTitle: "Kitap Adı (A-Z)",
+      sortAuthor: "Yazar Adı (A-Z)",
+      sortCopies: "En Çok Adet",
+      prevPage: "Önceki",
+      nextPage: "Sonraki",
     },
     notFound: {
       badge: "404 · Sayfa Bulunamadı",
@@ -529,11 +593,12 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       navLabel: "Main navigation",
       mobileNavLabel: "Mobile navigation",
       links: [
-        { href: "#menu", label: "Menu" },
-        { href: "#hakkimizda", label: "Our Story" },
-        { href: "#galeri", label: "Gallery & Space" },
-        { href: "#yorumlar", label: "Reviews" },
-        { href: "#konum", label: "Contact" },
+        { href: "/#menu", label: "Menu" },
+        { href: "/kitaplik", label: "Library" },
+        { href: "/#hakkimizda", label: "Our Story" },
+        { href: "/#galeri", label: "Gallery & Space" },
+        { href: "/#yorumlar", label: "Reviews" },
+        { href: "/#konum", label: "Contact" },
       ],
       openNow: `Open now · ${SITE_INFO.hours}`,
       opensAt: "Opens at 09:00",
@@ -554,7 +619,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       menuCta: "Explore Menu",
       locationCta: "Location & Directions",
       stats: [
-        { label: "Book Collection", value: "500+" },
+        { label: "Book Collection", value: "1,136" },
         { label: "House Recipes", value: "12+" },
         { label: "Daily Hours", value: "09–23" },
       ],
@@ -765,7 +830,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       p2: "Every book on our shelves and every cup from our bar reflects the same care: a warm neighborhood stop where time slows down.",
       stats: [
         { value: "12+", label: "House brews", tone: "amber" },
-        { value: "500+", label: "Curated books", tone: "sage" },
+        { value: "1,136", label: "Curated books", tone: "sage" },
         { value: "7/7", label: "Open every day", tone: "ink" },
       ],
     },
@@ -778,7 +843,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       pillars: [
         {
           id: "books",
-          title: "500+ Books on Shelves",
+          title: "1,136 Books on Shelves",
           description:
             "Pick any title from our curated shelves spanning literature, history, philosophy, and contemporary fiction.",
         },
@@ -847,8 +912,41 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
     mobileBar: {
       ariaLabel: "Mobile quick access",
       menu: "Menu",
+      library: "Library",
       reservation: "Reserve",
       location: "Location",
+    },
+    library: {
+      kicker: "Mostar Library",
+      headingLine1: "Books waiting",
+      headingAccent: "on our shelves.",
+      pageTitleLine1: "Mostar",
+      pageTitleAccent: "Library Catalog.",
+      backHome: "Back to Home",
+      homeIntro: (titles, copies) =>
+        `Search across ${titles} distinct titles and ${copies} total copies on our shelves by title, author, or ISBN.`,
+      statTitles: "Distinct Titles",
+      statCopies: "Total Copies",
+      statAuthors: "Authors",
+      searchPlaceholder: "Search by book title, author, or ISBN...",
+      searchAria: "Search library catalog",
+      allCategories: "All",
+      copiesBadge: (n) => (n === 1 ? "1 Copy" : `${n} Copies`),
+      askBookBtn: "Ask",
+      emptyResult: (q) => `No books matched “${q}”.`,
+      resetFilters: "Clear Filters",
+      showingPreview: (shown, total) =>
+        `Showing first ${shown} books · ${total} matching titles`,
+      showingRange: (start, end, total) =>
+        `Showing ${start} – ${end} of ${total} titles`,
+      browseAllBtn: (titles) => `Explore Full Library (${titles} Books)`,
+      sortLabel: "Sort:",
+      sortFeatured: "Library Order",
+      sortTitle: "Title (A-Z)",
+      sortAuthor: "Author (A-Z)",
+      sortCopies: "Most Copies",
+      prevPage: "Previous",
+      nextPage: "Next",
     },
     notFound: {
       badge: "404 · Page Not Found",

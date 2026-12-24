@@ -1,11 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { HomeLibrarySection } from "@/components/BookCatalog";
 import { CopyAddressButton } from "@/components/CopyAddressButton";
 import { HeroSlider } from "@/components/HeroSlider";
 import { useLanguage } from "@/components/LanguageProvider";
 import { MenuShowcase } from "@/components/MenuShowcase";
 import { RevealObserver } from "@/components/RevealObserver";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import {
   SITE_COPY,
@@ -127,6 +130,13 @@ export function HomeContent() {
                   <path d="M7 17L17 7M17 7H8M17 7v9" />
                 </svg>
               </a>
+
+              <Link
+                href="/kitaplik"
+                className="inline-flex h-[52px] items-center gap-2 rounded-full border border-[#e6ddd0] bg-[#faf7f2] px-5 text-sm font-semibold text-[#9e5c24] transition hover:border-[#c27838] hover:bg-white active:scale-[0.98]"
+              >
+                <span>{copy.header.links[1]?.label}</span>
+              </Link>
             </div>
 
             <dl className="mt-10 grid grid-cols-3 gap-4 rounded-3xl border border-[#e6ddd0] bg-[#faf7f2] p-5">
@@ -199,7 +209,7 @@ export function HomeContent() {
             <div className="absolute -bottom-5 right-4 grid h-28 w-28 place-items-center rounded-full border-4 border-white bg-[#c27838] text-center text-[#fffdf9] shadow-xl sm:right-8 sm:h-32 sm:w-32">
               <div>
                 <strong className="block font-serif text-2xl font-semibold leading-none sm:text-3xl">
-                  500+
+                  1.136
                 </strong>
                 <span className="mt-1 block max-w-[84px] text-[10px] font-semibold uppercase leading-tight tracking-wider text-[#fffdf9]/95">
                   {copy.story.sealText}
@@ -260,6 +270,9 @@ export function HomeContent() {
             </div>
           </div>
         </section>
+
+        {/* Library Catalog Showcase */}
+        <HomeLibrarySection />
 
         {/* Gallery & Atmosphere */}
         <section
@@ -620,112 +633,7 @@ export function HomeContent() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#e6ddd0] bg-white">
-        <div className="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-8 px-5 pb-24 pt-10 sm:flex-row sm:items-center sm:px-8 lg:px-10 lg:pb-10">
-          <div className="flex items-center gap-4">
-            <Image
-              src="/mostar-logo.jpeg"
-              alt={copy.header.brandAlt}
-              width={210}
-              height={86}
-              className="h-14 w-auto object-contain mix-blend-multiply sm:h-16"
-            />
-            <div className="hidden border-l border-[#e6ddd0] pl-4 text-xs text-[#6b5d54] sm:block">
-              <p className="font-semibold text-[#2b211b]">
-                {SITE_INFO.addressLine1}
-              </p>
-              <p className="mt-0.5">
-                {copy.footer.daysLabel} · {SITE_INFO.hours}
-              </p>
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5">
-                <a
-                  href={SITE_INFO.phoneHref}
-                  className="font-semibold text-[#2b211b] transition hover:text-[#9e5c24]"
-                >
-                  {SITE_INFO.phone}
-                </a>
-                <span aria-hidden="true">·</span>
-                <a
-                  href={SITE_INFO.emailHref}
-                  className="transition hover:text-[#2b211b]"
-                >
-                  {SITE_INFO.email}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 text-xs font-medium text-[#6b5d54]">
-            {copy.header.links.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="transition hover:text-[#2b211b]"
-              >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#"
-              aria-label={copy.footer.backToTopAria}
-              className="inline-flex h-9 items-center gap-1 rounded-full border border-[#e6ddd0] bg-[#fffdf9] px-3.5 text-xs font-semibold text-[#2b211b] transition hover:border-[#2b211b]"
-            >
-              {copy.footer.backToTop}
-            </a>
-            <a
-              href={SITE_INFO.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="grid h-10 w-10 place-items-center rounded-full border border-[#e6ddd0] bg-[#fffdf9] text-[#2b211b] transition hover:border-[#2b211b] hover:bg-[#2b211b] hover:text-[#f8f3eb]"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-4 w-4 fill-none stroke-current"
-                strokeWidth="1.7"
-              >
-                <rect x="3" y="3" width="18" height="18" rx="5" />
-                <circle cx="12" cy="12" r="4" />
-                <circle
-                  cx="17.5"
-                  cy="6.5"
-                  r="1"
-                  fill="currentColor"
-                  stroke="none"
-                />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </footer>
-
-      {/* Mobile Quick Access Bar */}
-      <nav
-        aria-label={copy.mobileBar.ariaLabel}
-        className="fixed inset-x-4 bottom-4 z-40 flex items-center justify-between gap-2 rounded-full border border-[#e6ddd0] bg-white/95 p-1.5 shadow-[0_14px_35px_-10px_rgba(43,33,27,0.28)] backdrop-blur-xl lg:hidden"
-      >
-        <a
-          href="#menu"
-          className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[#2b211b] text-xs font-semibold text-[#f8f3eb] transition active:scale-95"
-        >
-          {copy.mobileBar.menu}
-        </a>
-        <a
-          href={SITE_INFO.whatsappReservationUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[#25D366]/18 text-xs font-bold text-[#14532d] transition active:scale-95"
-        >
-          {copy.mobileBar.reservation}
-        </a>
-        <a
-          href="#konum"
-          className="inline-flex h-10 flex-1 items-center justify-center rounded-full bg-[#faf7f2] text-xs font-semibold text-[#2b211b] transition active:scale-95"
-        >
-          {copy.mobileBar.location}
-        </a>
-      </nav>
+      <SiteFooter />
     </div>
   );
 }

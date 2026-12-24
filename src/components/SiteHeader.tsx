@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SITE_COPY, SITE_INFO } from "@/data/mostar";
@@ -8,6 +10,7 @@ import { SITE_COPY, SITE_INFO } from "@/data/mostar";
 export function SiteHeader() {
   const { lang, setLang } = useLanguage();
   const copy = SITE_COPY[lang].header;
+  const pathname = usePathname();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [isOpenNow, setIsOpenNow] = useState<boolean | null>(null);
@@ -53,8 +56,8 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-[#e6ddd0]/85 bg-white/92 backdrop-blur-xl">
       <div className="mx-auto flex h-[84px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:h-24 sm:gap-4 sm:px-8 lg:px-10">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="flex shrink-0 items-center gap-3 rounded-xl transition-opacity hover:opacity-90"
           aria-label={copy.homeAria}
         >
@@ -67,21 +70,29 @@ export function SiteHeader() {
             loading="eager"
             className="h-12 w-auto object-contain mix-blend-multiply sm:h-[70px]"
           />
-        </a>
+        </Link>
 
         <nav
           aria-label={copy.navLabel}
           className="hidden items-center gap-6 text-[14px] font-medium text-[#2b211b] lg:flex"
         >
-          {copy.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative py-1 whitespace-nowrap transition-colors hover:text-[#9e5c24] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:rounded-full after:bg-[#c27838] after:transition-all hover:after:w-full"
-            >
-              {link.label}
-            </a>
-          ))}
+          {copy.links.map((link) => {
+            const isActive =
+              link.href === "/kitaplik" && pathname === "/kitaplik";
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative py-1 whitespace-nowrap transition-colors hover:text-[#9e5c24] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:rounded-full after:bg-[#c27838] after:transition-all ${
+                  isActive
+                    ? "font-semibold text-[#9e5c24] after:w-full"
+                    : "after:w-0 hover:after:w-full"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
@@ -121,15 +132,15 @@ export function SiteHeader() {
             })}
           </div>
 
-          <a
-            href="#menu"
+          <Link
+            href="/#menu"
             className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#e6ddd0] bg-[#faf7f2] px-3.5 text-xs font-semibold text-[#2b211b] transition hover:border-[#c27838] hover:text-[#9e5c24] active:scale-[0.98] sm:h-11 sm:px-4 sm:text-[13px] lg:hidden"
           >
             <span>{copy.menuBtn}</span>
-          </a>
+          </Link>
 
-          <a
-            href="#konum"
+          <Link
+            href="/#konum"
             className="group hidden items-center gap-2.5 rounded-full bg-[#2b211b] pl-4 pr-1.5 text-[13px] font-semibold text-[#f8f3eb] shadow-sm transition hover:bg-[#3d3028] active:scale-[0.98] sm:inline-flex sm:h-11 sm:pl-5"
           >
             <span className="whitespace-nowrap">{copy.findUs}</span>
@@ -147,7 +158,7 @@ export function SiteHeader() {
                 <path d="M7 17L17 7M17 7H8M17 7v9" />
               </svg>
             </span>
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -188,7 +199,7 @@ export function SiteHeader() {
         >
           <nav aria-label={copy.mobileNavLabel} className="flex flex-col gap-1">
             {copy.links.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
@@ -198,18 +209,18 @@ export function SiteHeader() {
                 <span className="text-xs text-[#9e5c24]" aria-hidden="true">
                   →
                 </span>
-              </a>
+              </Link>
             ))}
           </nav>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <a
-              href="#menu"
+            <Link
+              href="/#menu"
               onClick={() => setMenuOpen(false)}
               className="inline-flex h-11 items-center justify-center rounded-full border border-[#dccfbc] bg-white px-4 text-xs font-semibold text-[#2b211b] transition hover:border-[#2b211b]"
             >
               {copy.viewMenu}
-            </a>
+            </Link>
             <a
               href={SITE_INFO.mapsDirectionsUrl}
               target="_blank"
