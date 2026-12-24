@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import {
-  MENU_CATEGORIES,
-  SIGNATURE_DRINKS,
-  type MenuCategory,
-} from "@/data/mostar";
+import { useLanguage } from "@/components/LanguageProvider";
+import { SITE_COPY, type MenuCategory } from "@/data/mostar";
 
 type TabId = "tumu" | MenuCategory["id"];
 
 export function MenuShowcase() {
+  const { lang } = useLanguage();
+  const menuCopy = SITE_COPY[lang].menu;
+
   const [activeCategory, setActiveCategory] = useState<TabId>("tumu");
   const [query, setQuery] = useState("");
 
@@ -23,12 +23,15 @@ export function MenuShowcase() {
     }
   };
 
-  const normalizedQuery = query.trim().toLocaleLowerCase("tr-TR");
+  const locale = lang === "en" ? "en-US" : "tr-TR";
+  const normalizedQuery = query.trim().toLocaleLowerCase(locale);
 
   const baseCategories =
     activeCategory === "tumu"
-      ? MENU_CATEGORIES
-      : MENU_CATEGORIES.filter((category) => category.id === activeCategory);
+      ? menuCopy.categories
+      : menuCopy.categories.filter(
+          (category) => category.id === activeCategory,
+        );
 
   const visibleCategories = normalizedQuery
     ? baseCategories
@@ -36,33 +39,37 @@ export function MenuShowcase() {
           ...category,
           items: category.items.filter(
             (item) =>
-              item.name.toLocaleLowerCase("tr-TR").includes(normalizedQuery) ||
+              item.name.toLocaleLowerCase(locale).includes(normalizedQuery) ||
               item.description
-                .toLocaleLowerCase("tr-TR")
+                .toLocaleLowerCase(locale)
                 .includes(normalizedQuery),
           ),
         }))
         .filter((category) => category.items.length > 0)
     : baseCategories;
 
-  const totalCount = MENU_CATEGORIES.reduce(
+  const totalCount = menuCopy.categories.reduce(
     (sum, category) => sum + category.items.length,
     0,
   );
 
   const tabs: { id: TabId; label: string; count: number }[] = [
-    { id: "tumu", label: "Tümü", count: totalCount },
-    ...MENU_CATEGORIES.map((category) => ({
+    { id: "tumu", label: menuCopy.allTab, count: totalCount },
+    ...menuCopy.categories.map((category) => ({
       id: category.id,
       label: category.label,
       count: category.items.length,
     })),
   ];
 
+  const activeCategoryMeta = menuCopy.categories.find(
+    (c) => c.id === activeCategory,
+  );
+
   return (
     <div className="space-y-10">
       <div className="grid gap-6 md:grid-cols-3">
-        {SIGNATURE_DRINKS.map((drink, index) => (
+        {menuCopy.signatures.map((drink, index) => (
           <button
             key={drink.name}
             type="button"
@@ -98,7 +105,7 @@ export function MenuShowcase() {
                   {drink.note}
                 </p>
                 <span className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#9e5c24]">
-                  Listede gör <span aria-hidden="true">↓</span>
+                  {menuCopy.signatureCta} <span aria-hidden="true">↓</span>
                 </span>
               </div>
               <span className="shrink-0 rounded-full bg-[#faf7f2] px-3.5 py-1.5 text-sm font-semibold text-[#9e5c24]">
@@ -116,18 +123,17 @@ export function MenuShowcase() {
         <div className="flex flex-col gap-6 border-b border-[#e6ddd0] pb-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e5c24]">
-              Tam Seçki
+              {menuCopy.fullSelectionKicker}
             </p>
             <h3 className="mt-2 font-serif text-3xl font-medium tracking-tight text-[#2b211b] sm:text-4xl">
               {activeCategory === "tumu"
-                ? "Tüm İçecekler & Tatlılar"
-                : visibleCategories[0]?.label ??
-                  MENU_CATEGORIES.find((c) => c.id === activeCategory)?.label}
+                ? menuCopy.allTitle
+                : activeCategoryMeta?.label}
             </h3>
             <p className="mt-1.5 text-sm text-[#6b5d54]">
               {activeCategory === "tumu"
-                ? "Günlük demlenen kahveler, soğuk tarifler ve kitap molanıza eşlik eden tatlar."
-                : MENU_CATEGORIES.find((c) => c.id === activeCategory)?.subtitle}
+                ? menuCopy.allSubtitle
+                : activeCategoryMeta?.subtitle}
             </p>
           </div>
 
@@ -148,15 +154,15 @@ export function MenuShowcase() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Menüde ara (ör. Lotus, V60, Çay)"
-                aria-label="Menüde ürün ara"
+                placeholder={menuCopy.searchPlaceholder}
+                aria-label={menuCopy.searchAria}
                 className="h-11 w-full rounded-full border border-[#e6ddd0] bg-[#faf7f2] pl-10 pr-4 text-xs text-[#2b211b] placeholder:text-[#8b7d73] focus:border-[#c27838] focus:bg-white focus:outline-none sm:text-sm"
               />
             </div>
 
             <div
               role="tablist"
-              aria-label="Menü kategorileri"
+              aria-label={menuCopy.tabsAria}
               className="flex flex-wrap gap-2"
             >
               {tabs.map((tab) => {
@@ -202,7 +208,7 @@ export function MenuShowcase() {
           {visibleCategories.length === 0 ? (
             <div className="rounded-2xl border border-[#e6ddd0] bg-[#faf7f2] p-8 text-center">
               <p className="font-serif text-xl text-[#2b211b]">
-                “{query}” için eşleşen ürün bulunamadı.
+                {menuCopy.emptyResult(query)}
               </p>
               <button
                 type="button"
@@ -212,7 +218,7 @@ export function MenuShowcase() {
                 }}
                 className="mt-4 inline-flex h-10 items-center rounded-full bg-[#2b211b] px-5 text-xs font-semibold text-white transition hover:bg-[#3d3028]"
               >
-                Tüm Menüyü Göster
+                {menuCopy.showAllBtn}
               </button>
             </div>
           ) : (
@@ -228,7 +234,7 @@ export function MenuShowcase() {
                       onClick={() => setActiveCategory(category.id)}
                       className="text-xs font-semibold text-[#9e5c24] transition hover:text-[#2b211b]"
                     >
-                      Sadece bu bölüm →
+                      {menuCopy.onlySectionBtn}
                     </button>
                   </div>
                 )}

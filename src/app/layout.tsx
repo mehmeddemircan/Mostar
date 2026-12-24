@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
@@ -79,7 +80,7 @@ export default function RootLayout({
       className={`${dmSans.variable} ${cormorant.variable}`}
     >
       <body className="min-h-screen bg-white font-sans text-[#2b211b] antialiased">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -2,31 +2,34 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { HERO_SLIDES } from "@/data/mostar";
+import { useLanguage } from "@/components/LanguageProvider";
+import { SITE_COPY } from "@/data/mostar";
 
 export function HeroSlider() {
+  const { lang } = useLanguage();
+  const slides = SITE_COPY[lang].slides;
+  const heroCopy = SITE_COPY[lang].hero;
+
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+      setActiveSlide((prev) => (prev + 1) % slides.length);
     }, 3000);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, slides.length]);
 
   const goPrev = () => {
-    setActiveSlide(
-      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
-    );
+    setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
   const goNext = () => {
-    setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    setActiveSlide((prev) => (prev + 1) % slides.length);
   };
 
-  const current = HERO_SLIDES[activeSlide];
+  const current = slides[activeSlide] ?? slides[0];
 
   return (
     <div
@@ -35,7 +38,7 @@ export function HeroSlider() {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#e6ddd0] bg-[#f7f4ef] shadow-[0_24px_60px_-20px_rgba(43,33,27,0.18)]">
-        {HERO_SLIDES.map((slide, index) => (
+        {slides.map((slide, index) => (
           <div
             key={slide.src}
             className={`absolute inset-0 transition-all duration-700 ease-out ${
@@ -65,20 +68,32 @@ export function HeroSlider() {
           <button
             type="button"
             onClick={goPrev}
-            aria-label="Önceki görsel"
+            aria-label={heroCopy.prevSlideAria}
             className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-[#2b211b]/55 text-white backdrop-blur-md transition hover:bg-[#2b211b] active:scale-95"
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4 fill-none stroke-current"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </button>
           <button
             type="button"
             onClick={goNext}
-            aria-label="Sonraki görsel"
+            aria-label={heroCopy.nextSlideAria}
             className="grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-[#2b211b]/55 text-white backdrop-blur-md transition hover:bg-[#2b211b] active:scale-95"
           >
-            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              className="h-4 w-4 fill-none stroke-current"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M9 18l6-6-6-6" />
             </svg>
           </button>
@@ -95,12 +110,12 @@ export function HeroSlider() {
           </div>
 
           <div className="flex items-center gap-1.5 pb-1">
-            {HERO_SLIDES.map((slide, index) => (
+            {slides.map((slide, index) => (
               <button
                 key={slide.src}
                 type="button"
                 onClick={() => setActiveSlide(index)}
-                aria-label={`${index + 1}. görsele geç`}
+                aria-label={heroCopy.slideAria(index + 1)}
                 aria-current={index === activeSlide ? "true" : undefined}
                 className={`h-2 rounded-full transition-all ${
                   index === activeSlide
