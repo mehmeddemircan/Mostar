@@ -23,7 +23,7 @@ export function CopyAddressButton({ address }: CopyAddressButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex h-12 items-center gap-2 rounded-full border border-[#e5ded0] bg-white px-5 text-xs font-bold text-[#1f242d] transition hover:border-[#1f242d] active:scale-95"
+      className="inline-flex h-12 items-center gap-2 rounded-full border border-[#e6ddd0] bg-[#fffdf9] px-5 text-xs font-semibold text-[#2b211b] transition hover:border-[#2b211b] active:scale-95"
     >
       <span>{copied ? "Adres Kopyalandı ✓" : "Adresi Kopyala"}</span>
     </button>

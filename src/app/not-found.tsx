@@ -2,21 +2,21 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-screen place-items-center bg-[#faf7f2] px-5 text-[#1f242d]">
-      <div className="max-w-md rounded-[28px] border border-[#e5ded0] bg-[#fdfbf7] p-8 text-center shadow-sm sm:p-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#c47e12]">
+    <main className="grid min-h-screen place-items-center bg-[#faf7f2] px-5 text-[#2b211b]">
+      <div className="max-w-md rounded-3xl border border-[#e6ddd0] bg-white p-8 text-center shadow-sm sm:p-10">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9e5c24]">
           404 · Sayfa Bulunamadı
         </p>
-        <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#1f242d]">
+        <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[#2b211b]">
           Aradığınız sayfa raflarda yok.
         </h1>
-        <p className="mt-4 text-sm leading-relaxed text-[#5b636b]">
+        <p className="mt-4 text-sm leading-relaxed text-[#6b5d54]">
           Bağlantı değişmiş veya kaldırılmış olabilir. Ana sayfaya dönerek
           menümüzü ve kitap köşemizi keşfedebilirsiniz.
         </p>
         <Link
           href="/"
-          className="mt-7 inline-flex h-12 items-center gap-3 rounded-full bg-[#1f242d] px-6 text-sm font-bold text-white transition hover:bg-[#2b323d]"
+          className="mt-7 inline-flex h-12 items-center gap-3 rounded-full bg-[#2b211b] px-6 text-sm font-semibold text-[#f8f3eb] transition hover:bg-[#3d3028]"
         >
           Ana Sayfaya Dön
         </Link>
