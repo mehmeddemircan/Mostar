@@ -24,7 +24,7 @@ export interface MenuItem {
 }
 
 export interface MenuCategory {
-  id: "sicak" | "soguk" | "tatli";
+  id: "sicak" | "cay" | "soguk" | "tatli" | "atistirmalik" | "hediyelik";
   label: string;
   subtitle: string;
   items: MenuItem[];
@@ -242,7 +242,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       locationCta: "Konum & Yol Tarifi",
       stats: [
         { label: "Kitap Arşivi", value: "1.136" },
-        { label: "Özel Reçete", value: "12+" },
+        { label: "Menü Çeşidi", value: "40" },
         { label: "Her Gün", value: "09–23" },
       ],
       prevSlideAria: "Önceki görsel",
@@ -283,7 +283,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       allTitle: "Tüm İçecekler & Tatlılar",
       allSubtitle:
         "Günlük demlenen kahveler, soğuk tarifler ve kitap molanıza eşlik eden tatlar.",
-      searchPlaceholder: "Menüde ara (ör. Lotus, V60, Çay)",
+      searchPlaceholder: "Menüde ara (ör. Latte, Sufle, Tost)",
       searchAria: "Menüde ürün ara",
       tabsAria: "Menü kategorileri",
       emptyResult: (q) => `“${q}” için eşleşen ürün bulunamadı.`,
@@ -291,27 +291,27 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       onlySectionBtn: "Sadece bu bölüm →",
       signatures: [
         {
-          name: "Mostar Filtre",
-          note: "Bölgesel seçki çekirdeklerden dengeli ve temiz içimli günlük demleme",
-          price: "180 ₺",
-          tag: "İmza Seçki",
+          name: "Filtre Kahve",
+          note: "Günlük taze çekilmiş çekirdeklerden dengeli ve temiz içim",
+          price: "90 ₺",
+          tag: "Klasik Seçki",
           categoryId: "sicak",
           image:
             "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=88",
         },
         {
-          name: "Cold Brew",
-          note: "18 saat soğuk demleme ile kadifemsi gövde ve kakao notaları",
-          price: "210 ₺",
-          tag: "18 Saat Demleme",
+          name: "Cool Lime",
+          note: "Misket limonu ve nane ferahlığıyla serinletici imza içecek",
+          price: "120 ₺",
+          tag: "Ferahlatıcı",
           categoryId: "soguk",
           image:
             "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=88",
         },
         {
-          name: "Lotus Serisi",
-          note: "Karamelize Lotus kreması, vanilya ve çift shot espresso uyumu",
-          price: "240 ₺",
+          name: "Spanish Latte",
+          note: "Yoğunlaştırılmış süt ve çift shot espresso ile kadifemsi tat",
+          price: "140 ₺",
           tag: "Çok Tercih Edilen",
           categoryId: "sicak",
           image:
@@ -321,45 +321,130 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       categories: [
         {
           id: "sicak",
-          label: "Sıcak Kahveler",
+          label: "Kahveler",
           subtitle:
-            "Taze kavrulmuş çekirdeklerle günlük hazırlanan espresso ve demlemeler.",
+            "Espresso bazlı kahveler, filtre demlemeler ve geleneksel Türk kahveleri.",
           items: [
             {
-              name: "Mostar Filtre Kahve",
-              description: "Orta kavrum, fındık ve sütlü çikolata notaları",
-              price: "180 ₺",
-              badge: "İmza",
+              name: "Espresso",
+              description: "Yoğun kıvamlı, taze çekilmiş tek shot espresso",
+              price: "60 ₺",
             },
             {
-              name: "Flat White",
-              description: "Çift shot espresso üzerine ipeksi mikro süt köpüğü",
-              price: "195 ₺",
-            },
-            {
-              name: "Cortado",
-              description: "Eşit oranda espresso ve sıcak süt dengesi",
-              price: "185 ₺",
-            },
-            {
-              name: "V60 Pour Over",
-              description:
-                "Tek köken çekirdekten berrak ve aromatik el demlemesi",
-              price: "225 ₺",
-              badge: "Özel Demleme",
-            },
-            {
-              name: "Lotus Latte",
-              description:
-                "Karamelize bisküvi kreması, vanilya ve kadifemsi süt",
-              price: "240 ₺",
+              name: "Filtre Kahve",
+              description: "Günlük taze demlenen dengeli ve yumuşak içim",
+              price: "90 ₺",
               badge: "Favori",
             },
             {
-              name: "Geleneksel Türk Kahvesi",
-              description:
-                "Köz tadında ağır ateşte, lokum ve su eşliğinde",
-              price: "145 ₺",
+              name: "Americano",
+              description: "Sıcak su ile inceltilmiş yoğun espresso",
+              price: "100 ₺",
+            },
+            {
+              name: "Latte",
+              description: "Espresso ve ipeksi sıcak süt uyumu",
+              price: "120 ₺",
+            },
+            {
+              name: "Cappuccino",
+              description: "Espresso, sıcak süt ve bol krema köpüğü",
+              price: "120 ₺",
+            },
+            {
+              name: "Caramel Latte",
+              description: "Karamel aromalı süt ve espresso birleşimi",
+              price: "140 ₺",
+            },
+            {
+              name: "Spanish Latte",
+              description: "Yoğunlaştırılmış süt ile tatlı ve kadifemsi latte",
+              price: "140 ₺",
+              badge: "Çok Tercih Edilen",
+            },
+            {
+              name: "Mocha",
+              description: "Çikolata sosu, espresso ve sıcak süt",
+              price: "140 ₺",
+            },
+            {
+              name: "White Mocha",
+              description: "Beyaz çikolata sosu, espresso ve sıcak süt",
+              price: "140 ₺",
+            },
+            {
+              name: "Türk Kahvesi",
+              description: "Geleneksel usulde, bol köpüklü taze çekim",
+              price: "70 ₺",
+            },
+            {
+              name: "Damla Sakızlı Türk Kahvesi",
+              description: "Doğal damla sakızı aromalı geleneksel Türk kahvesi",
+              price: "75 ₺",
+            },
+            {
+              name: "Dibek Kahvesi",
+              description: "Yumuşak içimli özel harman dibek kahvesi",
+              price: "75 ₺",
+            },
+            {
+              name: "Nescafe",
+              description: "Klasik sıcak granül kahve",
+              price: "60 ₺",
+            },
+            {
+              name: "Sütlü Nescafe",
+              description: "Sıcak süt ile hazırlanan yumuşak içimli kahve",
+              price: "70 ₺",
+            },
+          ],
+        },
+        {
+          id: "cay",
+          label: "Çay & Sıcaklar",
+          subtitle:
+            "Taze demlenmiş çay çeşitleri, bitki çayları ve kış klasikleri.",
+          items: [
+            {
+              name: "Çay",
+              description: "İnce belli bardakta taze demlenmiş klasik siyah çay",
+              price: "20 ₺",
+            },
+            {
+              name: "Fincan Çay",
+              description: "Büyük fincanda taze demlenmiş siyah çay",
+              price: "30 ₺",
+            },
+            {
+              name: "Karton Çay",
+              description: "Al-götür karton bardakta sıcak çay",
+              price: "50 ₺",
+            },
+            {
+              name: "Termos Çay",
+              description: "Masalar ve gruplar için sıcak termos çay servisi",
+              price: "250 ₺",
+              badge: "Masa İçin",
+            },
+            {
+              name: "Bitki Çayları",
+              description: "Doğal yapraklardan demlenmiş günün bitki çayları",
+              price: "60 ₺",
+            },
+            {
+              name: "Oralet",
+              description: "Meyve aromalı geleneksel sıcak içecek",
+              price: "25 ₺",
+            },
+            {
+              name: "Sıcak Çikolata",
+              description: "Yoğun kakao ve sıcak süt ile hazırlanan klasik lezzet",
+              price: "80 ₺",
+            },
+            {
+              name: "Salep",
+              description: "Tarçın dokunuşuyla sıcak ve kıvamlı kış lezzeti",
+              price: "90 ₺",
             },
           ],
         },
@@ -367,84 +452,126 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
           id: "soguk",
           label: "Soğuk İçecekler",
           subtitle:
-            "Yavaş demlenmiş kahveler ve ferahlatıcı mevsimlik tarifler.",
+            "Ferahlatıcı imza içecekler, sodalar ve soğuk meşrubatlar.",
           items: [
             {
-              name: "Cold Brew",
-              description:
-                "18 saat soğuk demleme, düşük asidite ve pürüzsüz bitiş",
-              price: "210 ₺",
-              badge: "18 Saat",
-            },
-            {
-              name: "Iced Lotus Latte",
-              description: "Buz üzerinde espresso, soğuk süt ve Lotus sosu",
-              price: "245 ₺",
+              name: "Cool Lime",
+              description: "Misket limonu ve nane yapraklarıyla serinletici lezzet",
+              price: "120 ₺",
               badge: "Favori",
             },
             {
-              name: "Iced Americano",
-              description: "Çift shot espresso ve soğuk filtrelenmiş su",
-              price: "180 ₺",
+              name: "Churchill",
+              description: "Taze limon suyu, maden suyu ve tuz dengesi",
+              price: "90 ₺",
             },
             {
-              name: "Espresso Tonic",
-              description:
-                "Narenciye dokunuşlu tonik üzerinde parlak espresso",
-              price: "220 ₺",
+              name: "Kola",
+              description: "Soğuk kutu / şişe kola",
+              price: "65 ₺",
             },
             {
-              name: "Ev Yapımı Nane Limonata",
-              description:
-                "Taze sıkılmış limon, bahçe nanesi ve hafif bal dengesi",
-              price: "175 ₺",
+              name: "Gazoz",
+              description: "Soğuk nostaljik gazoz",
+              price: "45 ₺",
             },
             {
-              name: "Orman Meyveli Cold Tea",
-              description:
-                "Soğuk demlenmiş hibiskus ve kırmızı meyve infüzyonu",
-              price: "185 ₺",
+              name: "Limonlu Soda",
+              description: "Limon aromalı soğuk maden suyu",
+              price: "35 ₺",
+            },
+            {
+              name: "Sade Soda",
+              description: "Soğuk doğal maden suyu",
+              price: "25 ₺",
+            },
+            {
+              name: "Su",
+              description: "Soğuk / oda sıcaklığında şişe su",
+              price: "15 ₺",
             },
           ],
         },
         {
           id: "tatli",
-          label: "Çay & Tatlılar",
+          label: "Tatlılar",
           subtitle:
-            "Kitabınıza eşlik eden seçkin bitki çayları ve günlük tatlılar.",
+            "Kahvenize ve kitabınıza eşlik eden taze tatlı seçeneklerimiz.",
           items: [
             {
-              name: "San Sebastian Cheesecake",
-              description: "Sıcak Belçika çikolatası sosu ile günlük fırından",
-              price: "250 ₺",
-              badge: "Günlük",
-            },
-            {
-              name: "Lotus Magnolia",
-              description:
-                "Hafif pastacı kreması, muz ve Lotus bisküvi katmanları",
-              price: "220 ₺",
-            },
-            {
-              name: "Tiramisu",
-              description:
-                "Espresso ile ıslatılmış kedi dili ve mascarpone kreması",
-              price: "235 ₺",
-            },
-            {
-              name: "Fincan Demleme Siyah Çay",
-              description: "İlk hasat Karadeniz yapraklarından taze dem",
-              price: "85 ₺",
-            },
-            {
-              name: "Adaçayı & Ihlamur Karışımı",
-              description: "Bal ve taze limon dilimi ile demlik sunum",
-              price: "155 ₺",
-            },
-            {
-              name: "Matcha Latte",
-              description: "Seremoni sınıfı Japon yeşil çayı ve sıcak süt",
+              name: "Lotus Cup",
+              description: "Lotus bisküvi kreması ve hafif krema katmanları",
               price: "225 ₺",
+              badge: "Favori",
+            },
+            {
+              name: "Sufle",
+              description: "Akışkan sıcak çikolatalı fırından taze sufle",
+              price: "200 ₺",
+              badge: "Sıcak",
+            },
+            {
+              name: "Süt Reçelli",
+              description: "Karamelize süt reçeli ile hazırlanan özel tatlı",
+              price: "200 ₺",
+            },
+            {
+              name: "Bella Vista",
+              description: "Özel kremalı ve çikolatalı imza tatlı",
+              price: "200 ₺",
+            },
+            {
+              name: "Caramel Cube",
+              description: "Karamel kaplamalı yumuşak kek ve krema",
+              price: "200 ₺",
+            },
+            {
+              name: "Supangle",
+              description: "Yoğun kakaolu geleneksel sütlü tatlı",
+              price: "150 ₺",
+            },
+          ],
+        },
+        {
+          id: "atistirmalik",
+          label: "Atıştırmalıklar",
+          subtitle:
+            "Sıcak tost çeşitleri ve çıtır atıştırmalıklar.",
+          items: [
+            {
+              name: "Kavurmalı Tost",
+              description: "Kavurma ve erimiş kaşar peyniri ile sıcak tost",
+              price: "180 ₺",
+              badge: "Özel",
+            },
+            {
+              name: "Karışık Tost",
+              description: "Sucuk ve kaşar peyniri ile klasik karışık tost",
+              price: "140 ₺",
+            },
+            {
+              name: "Kaşarlı Tost",
+              description: "Bol erimiş kaşar peynirli çıtır tost",
+              price: "120 ₺",
+            },
+            {
+              name: "Patates Kızartması",
+              description: "Altın sarısı çıtır patates kızartması",
+              price: "60 ₺",
+            },
+          ],
+        },
+        {
+          id: "hediyelik",
+          label: "Hediyelik",
+          subtitle:
+            "Mostar Kitap & Kahve’den hatıra ürünler.",
+          items: [
+            {
+              name: "Anahtarlık",
+              description: "Mostar Kitap & Kahve hatıra anahtarlık",
+              price: "60 ₺",
+              badge: "Hatıra",
             },
           ],
         },
@@ -459,7 +586,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       p1: "Adını farklı hikâyeleri birleştiren tarihi köprüden alan Mostar Kitap & Kahve, günün telaşından uzaklaşıp nefes almak isteyenler için kuruldu. İster sabah filtre kahvenizle yeni bir bölüme başlayın, ister akşamüstü dostlarınızla uzun bir sohbete oturun.",
       p2: "Raflarımızdaki her kitap ve tezgâhtan çıkan her fincan aynı özenin parçası: acele etmeden, keyifle vakit geçirebileceğiniz samimi bir mahalle durağı.",
       stats: [
-        { value: "12+", label: "Özel kahve", tone: "amber" },
+        { value: "40", label: "Menü çeşidi", tone: "amber" },
         { value: "1.136", label: "Seçkin kitap", tone: "sage" },
         { value: "7/7", label: "Haftanın her günü", tone: "ink" },
       ],
@@ -620,7 +747,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       locationCta: "Location & Directions",
       stats: [
         { label: "Book Collection", value: "1,136" },
-        { label: "House Recipes", value: "12+" },
+        { label: "Menu Items", value: "40" },
         { label: "Daily Hours", value: "09–23" },
       ],
       prevSlideAria: "Previous photo",
@@ -662,7 +789,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       allTitle: "All Drinks & Desserts",
       allSubtitle:
         "Daily brewed specialty coffees, cold infusions, and handmade pastries for your reading break.",
-      searchPlaceholder: "Search menu (e.g. Lotus, V60, Tea)",
+      searchPlaceholder: "Search menu (e.g. Latte, Soufflé, Toast)",
       searchAria: "Search menu items",
       tabsAria: "Menu categories",
       emptyResult: (q) => `No menu items matched “${q}”.`,
@@ -670,27 +797,27 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       onlySectionBtn: "Only this section →",
       signatures: [
         {
-          name: "Mostar Filter",
-          note: "Balanced daily brew from curated single-origin and regional beans",
-          price: "180 ₺",
-          tag: "Signature",
+          name: "Filter Coffee",
+          note: "Balanced daily brew from freshly ground house beans",
+          price: "90 ₺",
+          tag: "Classic Choice",
           categoryId: "sicak",
           image:
             "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=88",
         },
         {
-          name: "Cold Brew",
-          note: "18-hour slow cold extraction with velvety body and cocoa notes",
-          price: "210 ₺",
-          tag: "18h Steep",
+          name: "Cool Lime",
+          note: "Refreshing lime and mint cooler crafted for any hour",
+          price: "120 ₺",
+          tag: "Refreshing",
           categoryId: "soguk",
           image:
             "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=88",
         },
         {
-          name: "Lotus Series",
-          note: "Caramelized Lotus cream, vanilla, and double-shot espresso harmony",
-          price: "240 ₺",
+          name: "Spanish Latte",
+          note: "Velvety condensed milk paired with double-shot espresso",
+          price: "140 ₺",
           tag: "Guest Favorite",
           categoryId: "sicak",
           image:
@@ -700,42 +827,130 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       categories: [
         {
           id: "sicak",
-          label: "Hot Coffees",
+          label: "Coffees",
           subtitle:
-            "Freshly roasted beans crafted daily into espresso classics and pour-overs.",
+            "Espresso classics, daily filter brews, and traditional Turkish coffees.",
           items: [
             {
-              name: "Mostar Filter Coffee",
-              description: "Medium roast with toasted hazelnut and milk chocolate notes",
-              price: "180 ₺",
-              badge: "Signature",
+              name: "Espresso",
+              description: "Rich single-shot espresso pulled from freshly ground beans",
+              price: "60 ₺",
             },
             {
-              name: "Flat White",
-              description: "Double espresso layered with silky micro-foamed milk",
-              price: "195 ₺",
-            },
-            {
-              name: "Cortado",
-              description: "Equal balance of rich espresso and warm textured milk",
-              price: "185 ₺",
-            },
-            {
-              name: "V60 Pour Over",
-              description: "Clean, aromatic hand-brewed single-origin filter coffee",
-              price: "225 ₺",
-              badge: "Hand Brew",
-            },
-            {
-              name: "Lotus Latte",
-              description: "Caramelized Biscoff cream, vanilla, and velvety steamed milk",
-              price: "240 ₺",
+              name: "Filter Coffee",
+              description: "Freshly brewed daily pour with a clean, balanced finish",
+              price: "90 ₺",
               badge: "Favorite",
             },
             {
-              name: "Traditional Turkish Coffee",
-              description: "Slow-simmered traditional roast, served with Turkish delight",
-              price: "145 ₺",
+              name: "Americano",
+              description: "Bold espresso diluted with hot filtered water",
+              price: "100 ₺",
+            },
+            {
+              name: "Latte",
+              description: "Smooth espresso topped with velvety steamed milk",
+              price: "120 ₺",
+            },
+            {
+              name: "Cappuccino",
+              description: "Espresso balanced with steamed milk and thick foam",
+              price: "120 ₺",
+            },
+            {
+              name: "Caramel Latte",
+              description: "Espresso, steamed milk, and sweet caramel notes",
+              price: "140 ₺",
+            },
+            {
+              name: "Spanish Latte",
+              description: "Velvety condensed milk blended with rich espresso",
+              price: "140 ₺",
+              badge: "Popular",
+            },
+            {
+              name: "Mocha",
+              description: "Rich chocolate sauce, espresso, and steamed milk",
+              price: "140 ₺",
+            },
+            {
+              name: "White Mocha",
+              description: "Sweet white chocolate sauce, espresso, and steamed milk",
+              price: "140 ₺",
+            },
+            {
+              name: "Turkish Coffee",
+              description: "Traditional slow-simmered Turkish coffee with rich foam",
+              price: "70 ₺",
+            },
+            {
+              name: "Mastic Turkish Coffee",
+              description: "Traditional Turkish coffee infused with natural mastic",
+              price: "75 ₺",
+            },
+            {
+              name: "Dibek Coffee",
+              description: "Stone-ground Anatolian coffee blend with a smooth body",
+              price: "75 ₺",
+            },
+            {
+              name: "Nescafe",
+              description: "Classic hot instant coffee",
+              price: "60 ₺",
+            },
+            {
+              name: "Nescafe with Milk",
+              description: "Smooth instant coffee prepared with warm milk",
+              price: "70 ₺",
+            },
+          ],
+        },
+        {
+          id: "cay",
+          label: "Tea & Hot Drinks",
+          subtitle:
+            "Freshly brewed Turkish teas, herbal infusions, and cozy hot classics.",
+          items: [
+            {
+              name: "Turkish Tea",
+              description: "Freshly brewed black tea in a classic tulip glass",
+              price: "20 ₺",
+            },
+            {
+              name: "Cup of Tea",
+              description: "Large mug of freshly brewed black tea",
+              price: "30 ₺",
+            },
+            {
+              name: "Takeaway Cup Tea",
+              description: "Hot brewed black tea in a takeaway paper cup",
+              price: "50 ₺",
+            },
+            {
+              name: "Thermos Tea",
+              description: "Hot brewed tea thermos service for tables and groups",
+              price: "250 ₺",
+              badge: "For Groups",
+            },
+            {
+              name: "Herbal Teas",
+              description: "Assorted loose-leaf herbal infusions brewed fresh",
+              price: "60 ₺",
+            },
+            {
+              name: "Oralet",
+              description: "Traditional fruit-flavored hot Turkish drink",
+              price: "25 ₺",
+            },
+            {
+              name: "Hot Chocolate",
+              description: "Creamy hot cocoa prepared with warm milk",
+              price: "80 ₺",
+            },
+            {
+              name: "Salep",
+              description: "Traditional creamy winter orchid drink topped with cinnamon",
+              price: "90 ₺",
             },
           ],
         },
@@ -743,78 +958,126 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
           id: "soguk",
           label: "Cold Drinks",
           subtitle:
-            "Slow-steeped cold coffees and refreshing seasonal house infusions.",
+            "Refreshing house coolers, sparkling mineral waters, and cold sodas.",
           items: [
             {
-              name: "Cold Brew",
-              description: "18-hour cold steep with low acidity and smooth chocolate finish",
-              price: "210 ₺",
-              badge: "18 Hours",
-            },
-            {
-              name: "Iced Lotus Latte",
-              description: "Double espresso over ice with cold milk and Lotus cream",
-              price: "245 ₺",
+              name: "Cool Lime",
+              description: "Crisp lime and fresh mint refresher",
+              price: "120 ₺",
               badge: "Favorite",
             },
             {
-              name: "Iced Americano",
-              description: "Double-shot espresso poured over chilled filtered water",
-              price: "180 ₺",
+              name: "Churchill",
+              description: "Fresh lemon juice, sparkling mineral water, and sea salt",
+              price: "90 ₺",
             },
             {
-              name: "Espresso Tonic",
-              description: "Bright espresso layered over citrus-infused tonic water",
-              price: "220 ₺",
+              name: "Cola",
+              description: "Chilled cola bottle or can",
+              price: "65 ₺",
             },
             {
-              name: "Homemade Mint Lemonade",
-              description: "Freshly squeezed lemon, garden mint, and a hint of honey",
-              price: "175 ₺",
+              name: "Turkish Gazoz",
+              description: "Chilled classic citrus soda",
+              price: "45 ₺",
             },
             {
-              name: "Forest Berry Cold Tea",
-              description: "Cold-infused hibiscus and red berry herbal blend",
-              price: "185 ₺",
+              name: "Lemon Soda",
+              description: "Sparkling mineral water with natural lemon",
+              price: "35 ₺",
+            },
+            {
+              name: "Sparkling Water",
+              description: "Chilled plain mineral water",
+              price: "25 ₺",
+            },
+            {
+              name: "Water",
+              description: "Bottled spring water",
+              price: "15 ₺",
             },
           ],
         },
         {
           id: "tatli",
-          label: "Tea & Desserts",
+          label: "Desserts",
           subtitle:
-            "Loose-leaf herbal teas and daily baked treats made to pair with a book.",
+            "Fresh cakes, puddings, and warm desserts to pair with your coffee.",
           items: [
             {
-              name: "San Sebastian Cheesecake",
-              description: "Fresh from the oven daily, served with warm Belgian chocolate",
-              price: "250 ₺",
-              badge: "Fresh Daily",
-            },
-            {
-              name: "Lotus Magnolia",
-              description: "Light pastry cream layered with fresh banana and Lotus biscuit",
-              price: "220 ₺",
-            },
-            {
-              name: "Tiramisu",
-              description: "Espresso-soaked savoiardi with whipped mascarpone cream",
-              price: "235 ₺",
-            },
-            {
-              name: "Brewed Black Tea",
-              description: "First-flush Black Sea loose-leaf tea served fresh",
-              price: "85 ₺",
-            },
-            {
-              name: "Sage & Linden Blossom Tea",
-              description: "Pot-brewed herbal blend served with honey and fresh lemon",
-              price: "155 ₺",
-            },
-            {
-              name: "Matcha Latte",
-              description: "Ceremonial-grade Japanese green tea whisked with warm milk",
+              name: "Lotus Cup",
+              description: "Creamy dessert layered with caramelized Lotus biscuit spread",
               price: "225 ₺",
+              badge: "Favorite",
+            },
+            {
+              name: "Chocolate Soufflé",
+              description: "Warm oven-baked chocolate soufflé with a molten center",
+              price: "200 ₺",
+              badge: "Served Warm",
+            },
+            {
+              name: "Dulce de Leche Dessert",
+              description: "Signature milk-caramel cream dessert",
+              price: "200 ₺",
+            },
+            {
+              name: "Bella Vista",
+              description: "Layered chocolate and pastry cream house dessert",
+              price: "200 ₺",
+            },
+            {
+              name: "Caramel Cube",
+              description: "Soft sponge cake cube glazed with rich caramel",
+              price: "200 ₺",
+            },
+            {
+              name: "Supangle",
+              description: "Traditional rich Turkish dark chocolate pudding",
+              price: "150 ₺",
+            },
+          ],
+        },
+        {
+          id: "atistirmalik",
+          label: "Snacks",
+          subtitle:
+            "Hot pressed Turkish toasts and crispy sides.",
+          items: [
+            {
+              name: "Kavurma Roast Toast",
+              description: "Hot toasted sandwich with braised beef and melted kashar cheese",
+              price: "180 ₺",
+              badge: "Special",
+            },
+            {
+              name: "Mixed Toast",
+              description: "Classic toasted sandwich with Turkish sucuk and kashar cheese",
+              price: "140 ₺",
+            },
+            {
+              name: "Kashar Cheese Toast",
+              description: "Crispy pressed toast filled with melted kashar cheese",
+              price: "120 ₺",
+            },
+            {
+              name: "French Fries",
+              description: "Golden crispy potato fries",
+              price: "60 ₺",
+            },
+          ],
+        },
+        {
+          id: "hediyelik",
+          label: "Gifts",
+          subtitle:
+            "Keepsakes from Mostar Books & Coffee.",
+          items: [
+            {
+              name: "Keychain",
+              description: "Mostar Books & Coffee souvenir keychain",
+              price: "60 ₺",
+              badge: "Souvenir",
             },
           ],
         },
@@ -829,7 +1092,7 @@ export const SITE_COPY: Record<Lang, LocalizedSiteCopy> = {
       p1: "Named after the historic bridge that brings stories and people together, Mostar Books & Coffee was created as a calm sanctuary away from the city’s rush. Start a new chapter over morning filter coffee or linger into the afternoon with friends.",
       p2: "Every book on our shelves and every cup from our bar reflects the same care: a warm neighborhood stop where time slows down.",
       stats: [
-        { value: "12+", label: "House brews", tone: "amber" },
+        { value: "40", label: "Menu items", tone: "amber" },
         { value: "1,136", label: "Curated books", tone: "sage" },
         { value: "7/7", label: "Open every day", tone: "ink" },
       ],
